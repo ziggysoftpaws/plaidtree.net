@@ -1,0 +1,3225 @@
+<!DOCTYPE html>
+<!-- saved from url=(0019)https://gakhed.com/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>GAKHED</title>
+<link href="https://gakhed.com/favicon.png" rel="icon" type="image/png">
+<link as="image" href="https://gakhed.com/c12.png" rel="preload">
+<link as="image" href="https://gakhed.com/c22.png" rel="preload">
+<link as="image" href="https://gakhed.com/light.gif" rel="preload">
+<link href="./GAKHED_files/style.css" rel="stylesheet">
+<style>
+
+/* =========================================
+   GAKHED CHRISTMAS HOMEPAGE
+========================================= */
+
+:root {
+  --christmas-red: #c51621;
+  --christmas-green: #1a9b3c;
+  --christmas-yellow: #ffff00;
+
+  --lights-height: 48px;
+  --message-height: 24px;
+  --top-height: 72px;
+
+  --sidebar-width: 215px;
+}
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+html {
+  background: #000 url("star.png") repeat !important;
+}
+
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent url("snow.png") repeat !important;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.content-wrapper,
+main,
+header {
+  background-color: transparent !important;
+}
+
+/* =========================================
+   FIXED CHRISTMAS LIGHTS
+========================================= */
+
+#christmas-lights {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+
+  width: 100% !important;
+  height: var(--lights-height) !important;
+
+  background-image: url("light.gif") !important;
+  background-repeat: repeat-x !important;
+  background-position: center top !important;
+  background-size: auto 48px !important;
+
+  z-index: 99999 !important;
+  pointer-events: none !important;
+}
+
+/* =========================================
+   FIXED SCROLLING MESSAGE BAR
+========================================= */
+
+.marquee {
+  position: fixed !important;
+
+  top: var(--lights-height) !important;
+  left: 0 !important;
+  right: 0 !important;
+
+  width: 100% !important;
+  height: var(--message-height) !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  background: #000 !important;
+  color: #ffff00 !important;
+
+  overflow: hidden !important;
+  white-space: nowrap !important;
+
+  z-index: 99998 !important;
+  pointer-events: none !important;
+
+  display: flex !important;
+  align-items: center !important;
+}
+
+.marquee-text {
+  display: inline-block;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-left: 100%;
+  font-family: "Times New Roman", serif;
+  font-size: 14px;
+  color: #ffff00;
+  animation: gakhed-marquee 24s linear infinite !important;
+}
+
+@keyframes gakhed-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* =========================================
+   DESKTOP LAYOUT
+========================================= */
+
+@media (min-width: 651px) {
+
+  .left-sidebar,
+  .right-sidebar {
+    position: fixed !important;
+
+    top: var(--top-height) !important;
+    bottom: 0 !important;
+
+    width: var(--sidebar-width) !important;
+
+    height: calc(100dvh - var(--top-height)) !important;
+
+    min-height: 0 !important;
+    max-height: none !important;
+
+    box-sizing: border-box !important;
+
+    padding: 5px !important;
+    margin: 0 !important;
+
+    background: #000 !important;
+
+    z-index: 20 !important;
+
+    overflow: hidden !important;
+    overflow-y: hidden !important;
+
+    scrollbar-width: none !important;
+  }
+
+  .left-sidebar::-webkit-scrollbar,
+  .right-sidebar::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  /* LEFT SIDEBAR */
+
+  .left-sidebar {
+    left: 0 !important;
+    right: auto !important;
+
+    border-right: 2px solid #147b28 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    gap: 0 !important;
+  }
+
+  /* RIGHT SIDEBAR */
+
+  .right-sidebar {
+    right: 0 !important;
+    left: auto !important;
+
+    border-left: 2px solid #147b28 !important;
+
+    text-align: center;
+  }
+
+  /* MAIN CONTENT */
+
+  .content-wrapper {
+    position: relative !important;
+    z-index: 2 !important;
+
+    box-sizing: border-box !important;
+
+    width: calc(100% - (var(--sidebar-width) * 2)) !important;
+    max-width: none !important;
+
+    margin: 0 var(--sidebar-width) !important;
+
+    padding: calc(var(--top-height) + 12px) 20px 40px !important;
+
+    min-height: 100vh;
+
+    text-align: center;
+  }
+
+  /* SIDEBAR HEADINGS */
+
+  .left-sidebar > .sidebar-heading,
+  .right-sidebar > .sidebar-heading {
+    margin: 3px auto 9px !important;
+    padding: 0 !important;
+
+    line-height: 1.3 !important;
+    flex-shrink: 0;
+  }
+
+  /* TOP SIDEBAR GIFS */
+
+  .left-sidebar > img:not(.christmas-tree-sidebar) {
+    display: block !important;
+
+    width: auto !important;
+    height: auto !important;
+
+    max-width: 105px !important;
+    max-height: 83px !important;
+
+    object-fit: contain !important;
+
+    flex-shrink: 0 !important;
+
+    margin: 0 auto 7px !important;
+  }
+
+  /* WHAT'S NEW */
+
+  .left-sidebar .whats-new-section {
+    width: 100%;
+    margin: 6px 0 0 !important;
+
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+
+  .left-sidebar .whats-new-section .sidebar-heading {
+    margin: 2px 0 6px !important;
+    text-align: center;
+  }
+
+  .left-sidebar .christmas-whats-new {
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    padding: 0 3px !important;
+  }
+
+  .left-sidebar .christmas-whats-new p {
+    margin: 5px 0 8px !important;
+  }
+
+  /* TREE AND PLAYER */
+
+  .left-sidebar .christmas-sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+
+    margin: 8px 0 0 !important;
+    padding: 0 !important;
+
+    flex-shrink: 0;
+  }
+
+  .left-sidebar img.christmas-tree-sidebar {
+    display: block !important;
+
+    width: 85px !important;
+    max-width: 85px !important;
+
+    height: auto !important;
+    max-height: 95px !important;
+
+    object-fit: contain !important;
+
+    margin: 0 auto 12px !important;
+
+    flex-shrink: 0 !important;
+  }
+
+  .left-sidebar .holiday-player {
+    width: calc(100% - 8px) !important;
+    max-width: 205px !important;
+
+    margin: 0 auto 5px !important;
+
+    flex-shrink: 0 !important;
+  }
+}
+
+/* =========================================
+   SHORTER DESKTOP SCREENS
+========================================= */
+
+@media (min-width: 651px) and (max-height: 850px) {
+
+  .left-sidebar > img:not(.christmas-tree-sidebar) {
+    max-height: 65px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .left-sidebar .christmas-whats-new {
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+  }
+
+  .left-sidebar img.christmas-tree-sidebar {
+    width: 65px !important;
+    max-width: 65px !important;
+    max-height: 70px !important;
+
+    margin-bottom: 7px !important;
+  }
+
+  .left-sidebar .christmas-sidebar-bottom {
+    margin-top: 4px !important;
+  }
+
+  .holiday-player-title {
+    padding: 4px !important;
+  }
+
+  .holiday-player-body {
+    padding: 4px !important;
+  }
+}
+
+/* =========================================
+   SIDEBAR TYPOGRAPHY
+========================================= */
+
+.left-sidebar .sidebar-heading,
+.right-sidebar .sidebar-heading {
+  color: #ffff00 !important;
+  font-family: "Times New Roman", serif;
+  font-weight: bold;
+}
+
+.christmas-whats-new {
+  font-family: "Times New Roman", serif;
+  font-style: italic;
+
+  text-align: left;
+  color: white;
+
+  font-size: 14px;
+  line-height: 1.5;
+
+  padding: 0 4px;
+}
+
+.christmas-whats-new .star {
+  color: #ff3535;
+}
+
+.christmas-whats-new a {
+  color: white;
+  text-decoration: none;
+}
+
+.christmas-whats-new a:hover {
+  color: yellow;
+  text-decoration: underline;
+}
+
+/* =========================================
+   MAIN TITLE
+========================================= */
+
+.site-title {
+  color: #ffff00 !important;
+
+  text-shadow:
+    3px 3px 0 #ae1010,
+    5px 5px 0 #640000;
+
+  margin-bottom: 12px;
+}
+
+.christmas-title-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.christmas-title-wrap::before,
+.christmas-title-wrap::after {
+  content: "";
+
+  position: absolute;
+  top: 10px;
+
+  color: white;
+  font-size: 25px;
+
+  text-shadow: 0 0 5px #fff;
+}
+
+.christmas-title-wrap::before {
+  left: -35px;
+}
+
+.christmas-title-wrap::after {
+  right: -35px;
+}
+
+header nav {
+  margin-top: 15px;
+  margin-bottom: 25px;
+}
+
+header nav a {
+  color: white;
+}
+
+header nav a:hover {
+  color: #ffeb00;
+}
+
+/* =========================================
+   CHRISTMAS BINOO FRAME
+========================================= */
+
+.christmas-pet-frame {
+  display: table;
+  position: relative;
+
+  margin: 0 auto;
+  padding: 7px;
+
+  border: 3px solid #178a32;
+
+  background: repeating-linear-gradient(
+    45deg,
+    #d21d26 0px,
+    #d21d26 9px,
+    #fff 9px,
+    #fff 18px
+  );
+
+  box-shadow:
+    0 0 0 3px #0b501e,
+    0 0 12px rgba(30,180,65,.3);
+}
+
+.christmas-pet-frame .pet-image {
+  display: block;
+  margin: 0;
+
+  border: 3px solid #065c24;
+
+  max-width: 100%;
+  height: auto;
+}
+
+.christmas-pet-frame::after {
+  content: "🎀";
+
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  font-size: 29px;
+  z-index: 4;
+}
+
+.pet-text {
+  margin-top: 23px;
+}
+
+.followup-text {
+  color: #fff19a;
+}
+
+/* =========================================
+   CHRISTMAS HEADINGS
+========================================= */
+
+.christmas-heading {
+  color: #ffff00;
+  text-shadow: 2px 2px 0 #790000;
+}
+
+.christmas-heading::before,
+.christmas-heading::after {
+  content: "";
+
+  color: #e42626;
+  font-size: .65em;
+  vertical-align: middle;
+}
+
+/* =========================================
+   RIGHT SIDEBAR
+========================================= */
+
+.right-sidebar .album-cover {
+  border: 2px solid #238e36;
+  padding: 3px;
+  background: #050505;
+}
+
+.right-sidebar .large-image {
+  max-width: 100%;
+  height: auto;
+}
+
+.christmas-album-decor {
+  color: white;
+  font-size: 21px;
+
+  margin: 5px auto;
+  text-align: center;
+}
+
+.featured-christmas-frame {
+  position: relative;
+
+  border: 2px solid #228a32;
+  padding: 3px;
+
+  margin: 0 auto;
+}
+
+/* =========================================
+   FALLING SNOW
+========================================= */
+
+#christmas-snow {
+  position: fixed;
+  inset: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: 500;
+}
+
+.christmas-flake {
+  position: absolute;
+  top: -10px;
+
+  width: 2px;
+  height: 2px;
+
+  background: #fff;
+  opacity: .75;
+
+  animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0,-10px,0);
+  }
+
+  to {
+    transform: translate3d(18px,105vh,0);
+  }
+}
+
+/* =========================================
+   DECORATIONS
+========================================= */
+
+.christmas-welcome {
+  color: #ffe800;
+
+  font-family: "Times New Roman", serif;
+  font-size: 14px;
+  font-style: italic;
+
+  text-align: center;
+  margin: 15px auto;
+}
+
+.christmas-divider {
+  color: #e82e2e;
+
+  text-align: center;
+  letter-spacing: 6px;
+  font-size: 14px;
+
+  margin: 28px auto 8px;
+}
+
+.latest-video-section,
+.contact-section {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================
+   CHRISTMAS COUNTDOWN
+========================================= */
+
+.christmas-countdown {
+  margin: 24px auto 10px;
+  padding: 13px;
+
+  max-width: 340px;
+
+  background: #080e08;
+  border: 1px solid #187b2e;
+
+  text-align: center;
+}
+
+.christmas-countdown-title {
+  color: #ffff00;
+
+  font-family: "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: bold;
+
+  margin-bottom: 12px;
+}
+
+.countdown-clock {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.countdown-unit {
+  flex: 1;
+  min-width: 0;
+
+  padding: 8px 3px;
+
+  background: #111;
+  border: 1px solid #356d38;
+}
+
+.countdown-unit span {
+  display: block;
+
+  color: #ff4444;
+
+  font-family: monospace;
+  font-size: 23px;
+  font-weight: bold;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-unit small {
+  display: block;
+
+  color: #ddd;
+
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+
+  margin-top: 4px;
+}
+
+/* =========================================
+   WINDOWS 95 HOLIDAY MUSIC PLAYER
+========================================= */
+
+.holiday-player {
+  width: calc(100% - 12px);
+  max-width: 205px;
+
+  font-family: Tahoma, Arial, sans-serif;
+
+  color: #111;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.holiday-player * {
+  box-sizing: border-box;
+}
+
+.holiday-player-title {
+  background: #b91622;
+  color: white;
+
+  font-size: 11px;
+  font-weight: bold;
+
+  padding: 6px 5px;
+
+  border: 2px solid;
+  border-color:
+    #ff7880 #650008 #650008 #ff7880;
+
+  text-align: center;
+  line-height: 1.35;
+}
+
+.holiday-player-body {
+  background: #c0c0c0;
+
+  padding: 6px;
+
+  border: 3px solid;
+  border-color:
+    #fff #555 #555 #fff;
+
+  box-shadow: 1px 1px 0 #000;
+}
+
+.holiday-player-info {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+  min-width: 0;
+}
+
+.holiday-player-cover {
+  display: block;
+
+  width: 50px !important;
+  height: 50px !important;
+
+  min-width: 50px !important;
+  min-height: 50px !important;
+
+  max-width: 50px !important;
+  max-height: 50px !important;
+
+  aspect-ratio: 1 / 1;
+  flex: 0 0 50px;
+
+  object-fit: cover;
+  object-position: center;
+
+  background: #777;
+
+  border: 2px inset #eee;
+  border-radius: 0;
+}
+
+.holiday-player-track {
+  min-width: 0;
+  flex: 1;
+}
+
+.holiday-player-label {
+  font-size: 10px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.holiday-player-song {
+  font-size: 11px;
+  font-weight: bold;
+
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.holiday-player-status {
+  font-size: 9px;
+  color: #444;
+
+  margin-top: 4px;
+}
+
+.holiday-player-controls {
+  display: flex;
+  justify-content: center;
+
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.holiday-player-controls button {
+  appearance: none;
+
+  background: #c0c0c0;
+  color: #000;
+
+  border: 2px solid;
+  border-color: #fff #555 #555 #fff;
+  border-radius: 0;
+
+  width: 33px;
+  height: 28px;
+
+  padding: 0;
+
+  font: bold 13px Tahoma, Arial, sans-serif;
+
+  cursor: pointer;
+}
+
+.holiday-player-controls button:active {
+  border-color: #555 #fff #fff #555;
+}
+
+.holiday-player-controls button:focus-visible {
+  outline: 2px dotted #000;
+  outline-offset: 1px;
+}
+
+.holiday-player-counter {
+  text-align: center;
+  margin-top: 4px;
+
+  font: 10px Tahoma, Arial, sans-serif;
+  color: #333;
+}
+
+/* =========================================
+   MOBILE LAYOUT
+========================================= */
+
+@media (max-width: 650px) {
+
+  :root {
+    --lights-height: 32px;
+    --message-height: 24px;
+    --top-height: 56px;
+  }
+
+  #christmas-lights {
+    height: 32px !important;
+    background-size: auto 32px !important;
+  }
+
+  .marquee {
+    top: var(--lights-height) !important;
+    height: var(--message-height) !important;
+  }
+
+  body {
+    padding-top: var(--top-height) !important;
+  }
+
+  .left-sidebar,
+  .right-sidebar {
+    position: relative !important;
+
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    overflow: visible !important;
+  }
+
+  .left-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    border-right: none;
+    border-bottom: 2px solid #147b28;
+
+    padding: 10px;
+  }
+
+  .right-sidebar {
+    border-left: none;
+    border-top: 2px solid #147b28;
+
+    padding: 10px;
+  }
+
+  .content-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    margin: 0 auto !important;
+    padding: 20px 12px !important;
+
+    box-sizing: border-box;
+  }
+
+  .christmas-sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .left-sidebar img.christmas-tree-sidebar {
+    display: block;
+
+    width: 75px !important;
+    max-width: 75px !important;
+
+    height: auto;
+
+    margin: 15px auto 10px !important;
+  }
+
+  .holiday-player {
+    margin: 0 auto 15px;
+  }
+
+  .christmas-title-wrap::before,
+  .christmas-title-wrap::after {
+    display: none;
+  }
+
+  .christmas-countdown {
+    max-width: 310px;
+    padding: 10px;
+  }
+
+  .countdown-unit span {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .christmas-flake {
+    animation: none;
+  }
+
+  .marquee-text {
+    animation: none !important;
+    padding-left: 10px;
+  }
+}
+
+
+/* SNOWFALL.EXE — ISOLATED GAME STYLES */
+#snowfall-app * {
+  box-sizing: border-box;
+}
+#snowfall-app, #snowfall-app {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-family: "Courier New", monospace;
+}
+#snowfall-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px;
+}
+#snowfall-app .desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: white;
+  cursor: pointer;
+  text-shadow: 1px 1px black;
+}
+#snowfall-app .desktop-icon:hover, #snowfall-app .desktop-icon:focus-visible {
+  border: 1px dotted #aaa;
+  background: rgba(0,0,128,.25);
+}
+#snowfall-app .desktop-icon img {
+  display: block;
+  width: 150px;
+  max-width: 45vw;
+  height: auto;
+  image-rendering: pixelated;
+}
+#snowfall-app .desktop-icon span {
+  font-size: 13px;
+  background: #000080;
+  padding: 3px 6px;
+}
+#snowfall-app .hidden {
+  display: none !important;
+}
+#snowfall-app .window {
+  display: none;
+  width: 100%;
+  max-width: 650px;
+  padding: 3px;
+  background: #c0c0c0;
+  color: black;
+  border: 3px solid;
+  border-color: white #555 #555 white;
+  box-shadow: 3px 3px 0 #222;
+}
+#snowfall-app .window.open {
+  display: block;
+}
+#snowfall-app .window.secret-hidden {
+  display: none !important;
+}
+#snowfall-app .titlebar {
+  height: 25px;
+  padding: 2px 5px;
+  background: #000080;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: bold;
+}
+#snowfall-app .win-buttons {
+  display: flex;
+  gap: 2px;
+}
+#snowfall-app button {
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  font-weight: bold;
+  background: #c0c0c0;
+  color: black;
+  border: 2px solid;
+  border-color: white #555 #555 white;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+#snowfall-app button:active {
+  border-color: #555 white white #555;
+}
+#snowfall-app .win-buttons button {
+  width: 19px;
+  height: 18px;
+  padding: 0;
+  line-height: 12px;
+}
+#snowfall-app .menubar {
+  padding: 5px 6px;
+  font-size: 11px;
+}
+#snowfall-app .game-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 183;
+  background: #01020a;
+  overflow: hidden;
+  border: 3px solid;
+  border-color: #555 white white #555;
+}
+#snowfall-app canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+#snowfall-app .overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: rgba(0,0,0,.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+#snowfall-app .dialog {
+  width: 100%;
+  max-width: 280px;
+  padding: 10px;
+  background: #c0c0c0;
+  color: black;
+  border: 3px solid;
+  border-color: white #555 #555 white;
+  text-align: center;
+}
+#snowfall-app .dialog h2 {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+#snowfall-app .dialog p {
+  font-size: 11px;
+  line-height: 1.5;
+}
+#snowfall-app .dialog-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+#snowfall-app .status {
+  display: flex;
+  gap: 4px;
+  padding-top: 4px;
+}
+#snowfall-app .status div {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 2px;
+  text-align: center;
+  font-size: 10px;
+  border: 2px solid;
+  border-color: #777 white white #777;
+}
+#snowfall-app .controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 3px 3px;
+}
+#snowfall-app .control-info {
+  font-size: 10px;
+  line-height: 1.6;
+}
+#snowfall-app .control-buttons {
+  display: flex;
+  gap: 5px;
+  touch-action: none;
+}
+#snowfall-app .control-buttons button {
+  min-width: 55px;
+  touch-action: none;
+}
+#snowfall-app .minimized-content {
+  display: none;
+  text-align: center;
+  padding: 15px 5px;
+  font-size: 11px;
+}
+#snowfall-app .window.minimized .menubar, #snowfall-app .window.minimized .game-wrap, #snowfall-app .window.minimized .status, #snowfall-app .window.minimized .controls {
+  display: none;
+}
+#snowfall-app .window.minimized .minimized-content {
+  display: block;
+}
+#snowfall-app .secret-screen {
+  display: none;
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+}
+#snowfall-app .secret-screen.active {
+  display: block;
+}
+#snowfall-app .secret-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: none;
+  image-rendering: pixelated;
+}
+#snowfall-app .secret-screen p {
+  color: white;
+  font-size: 12px;
+}
+@media  (max-width: 480px) {#snowfall-app {
+    padding: 0;
+  }
+#snowfall-app .titlebar {
+    font-size: 10px;
+  }
+#snowfall-app .controls {
+    justify-content: center;
+  }
+#snowfall-app .control-info {
+    font-size: 9px;
+  }
+#snowfall-app .status div {
+    font-size: 8px;
+  }
+#snowfall-app .control-buttons button {
+    min-width: 46px;
+    padding: 5px;
+    font-size: 9px;
+  }}
+#snowfall-app{display:flex;flex-direction:column;align-items:center;max-width:650px;margin:22px auto 32px;padding:4px;position:relative;z-index:3;font-family:"Courier New",monospace;color:#fff;background:transparent;transform:none!important;filter:none!important;}
+#snowfall-app .desktop-icon{width:auto!important;max-width:100%;height:auto!important;box-shadow:none!important;border-radius:0!important;line-height:normal!important;}
+#snowfall-app .desktop-icon img{width:150px;max-width:45vw;height:auto;}
+#snowfall-app .window{position:relative!important;top:auto!important;left:auto!important;right:auto!important;margin:0 auto!important;transform:none!important;}
+#snowfall-app .game-wrap{height:auto!important;}
+#snowfall-app .overlay.hidden{display:none!important;}
+#snowfall-app .secret-screen{margin:auto;}
+
+
+/* =========================================
+   GTV HOMEPAGE VHS COLLECTION (ISOLATED)
+========================================= */
+#gtv-home {text-align:center;max-width:720px;margin:0 auto;}
+#gtv-home * {box-sizing:border-box;}
+#gtv-home .gtv-tv {position:relative;width:min(100%,510px);margin:14px auto 0;}
+#gtv-home .gtv-tv-frame {display:block;width:100%;height:auto;}
+#gtv-home .gtv-screen {position:absolute;left:15.5%;top:13.5%;width:69%;height:63%;background:#080a09;overflow:hidden;border-radius:3%;z-index:2;}
+#gtv-home .gtv-screen iframe {position:absolute;inset:0;width:100%;height:100%;border:0;}
+#gtv-home .gtv-screen-message {height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#b1c7aa;font:clamp(11px,2vw,18px) monospace;padding:8px;}
+#gtv-home .gtv-screen-message small {font-size:clamp(8px,1.4vw,12px);letter-spacing:1px;}
+#gtv-home .gtv-static {height:100%;background:repeating-linear-gradient(0deg,#333 0px,#aaa 2px,#222 4px,#777 6px);animation:gtv-static-move .13s linear infinite;}
+@keyframes gtv-static-move {to {background-position:0 35px;}}
+#gtv-home .gtv-current {font:italic 15px 'Times New Roman',serif;color:#fff;margin:7px auto 18px;}
+#gtv-home .gtv-vcr {width:min(100%,370px);margin:0 auto 25px;padding:9px 13px 12px;background:linear-gradient(#555,#262626 40%,#141414);border:3px solid #777;border-bottom-color:#090909;border-right-color:#090909;border-radius:7px;box-shadow:5px 6px 0 #070707;color:#ddd;}
+#gtv-home .gtv-vcr-name {font:10px monospace;display:flex;justify-content:space-between;letter-spacing:1px;}
+#gtv-home .gtv-vcr-name span {color:#e44;}
+#gtv-home .gtv-slot {margin:9px auto 11px;background:#060606;border:3px inset #555;min-height:31px;display:flex;align-items:center;justify-content:center;font:11px monospace;color:#aaa;transition:background .2s;}
+#gtv-home .gtv-vcr.drag-over .gtv-slot {background:#235d2c;color:#fff;}
+#gtv-home .gtv-vcr-buttons {display:flex;gap:6px;justify-content:center;}
+#gtv-home .gtv-vcr-buttons button {background:#c0c0c0;border:2px outset #eee;color:#111;padding:6px 10px;font:11px monospace;cursor:pointer;}
+#gtv-home .gtv-vcr-buttons button:active {border-style:inset;}
+#gtv-home .gtv-collection-heading {color:#ffff00;font:bold 17px 'Times New Roman',serif;margin:0 0 5px;}
+#gtv-home .gtv-hint {color:#c7c7c7;font:11px monospace;margin-bottom:15px;}
+#gtv-home .gtv-tapes {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:600px;margin:0 auto 15px;}
+#gtv-home .gtv-tape {min-width:0;min-height:92px;padding:8px 7px 6px;background:#171717;border:4px solid #050505;border-radius:7px;box-shadow:3px 4px 0 #000;cursor:grab;transition:transform .15s;color:#222;display:flex;flex-direction:column;justify-content:space-between;}
+#gtv-home .gtv-tape:hover,#gtv-home .gtv-tape:focus-visible {transform:translateY(-5px);outline:2px solid #fff;}
+#gtv-home .gtv-tape:active {cursor:grabbing;}
+#gtv-home .gtv-tape.selected {outline:2px solid #ffe100;}
+#gtv-home .gtv-tape-label {display:block;padding:7px 2px 5px;border:2px solid #b7aa91;background:#e3d7b8;}
+#gtv-home .gtv-tape-label strong {display:block;font:bold clamp(10px,1.3vw,15px) monospace;}
+#gtv-home .gtv-tape-label small {display:block;font:clamp(6px,.8vw,9px) monospace;margin-top:5px;}
+#gtv-home .gtv-tape.spring .gtv-tape-label {background:#b8d8a5;}
+#gtv-home .gtv-tape.summer .gtv-tape-label {background:#f4df8c;}
+#gtv-home .gtv-tape.fall .gtv-tape-label {background:#d6a174;}
+#gtv-home .gtv-tape.winter .gtv-tape-label {background:#b7c9dc;}
+#gtv-home .gtv-tape-reels {font:12px monospace;color:#888;line-height:1;}
+#gtv-home .gtv-youtube-link {display:inline-block;color:#b8d8a5;font:11px monospace;margin:4px auto 10px;}
+#gtv-home .gtv-youtube-link[hidden] {display:none;}
+@media(max-width:540px) {#gtv-home .gtv-tapes {grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px;}#gtv-home .gtv-tape-label strong {font-size:13px;}#gtv-home .gtv-tape-label small {font-size:9px;}#gtv-home .gtv-tv {width:min(100%,440px);}}
+@media(prefers-reduced-motion:reduce) {#gtv-home .gtv-static {animation:none;}#gtv-home .gtv-tape {transition:none;}}
+
+
+/* ===== HOMEPAGE CENTER REORGANIZATION ===== */
+.content-wrapper main {max-width:760px;margin:0 auto;text-align:center;}
+.home-panel {max-width:690px;margin:35px auto;padding:18px 16px 22px;background:rgba(4,10,6,.93);border:1px solid #26733a;box-sizing:border-box;}
+.home-panel h2 {font-family:"Times New Roman",serif;font-size:24px;margin:0 0 10px;}
+.panel-intro {font:italic 14px "Times New Roman",serif;color:#dedede;margin:0 auto 18px;line-height:1.5;}
+.latest-video-section {margin:32px auto 38px;}
+.latest-video-section h2 {margin-top:0!important;}
+.bulletin-notes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:left;}
+.bulletin-note {background:#f1e7c9;color:#272219;padding:13px 12px;min-width:0;box-shadow:3px 4px 0 #111;transform:rotate(-1deg);font:13px/1.45 "Times New Roman",serif;}
+.bulletin-note:nth-child(2) {background:#e4efdf;transform:rotate(1deg);}
+.bulletin-note:nth-child(3) {background:#e7dbe7;transform:rotate(-.5deg);}
+.bulletin-note small {display:block;font:10px monospace;color:#685c51;margin-bottom:8px;}
+.bulletin-note strong {display:block;font-size:16px;line-height:1.2;}
+.bulletin-note p {margin:9px 0 0;}
+.photo-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.photo-grid figure {margin:0;min-width:0;background:#111;border:1px solid #4b704e;padding:7px;}
+.photo-grid img,.photo-placeholder {display:flex;width:100%;aspect-ratio:4/3;object-fit:cover;align-items:center;justify-content:center;box-sizing:border-box;background:linear-gradient(135deg,#263629,#101a18);border:1px dashed #617c68;}
+.photo-placeholder span {font:11px monospace;color:#a9bca9;}
+.photo-grid figcaption {padding:9px 2px 3px;color:#ddd;font:italic 12px/1.45 "Times New Roman",serif;}
+.photo-grid figcaption b {color:#fff;font-style:normal;font-size:14px;}
+.calendar-box {max-width:370px;margin:auto;background:#101710;border:1px solid #45744b;padding:12px;}
+.calendar-title {color:#ffe14c;font:bold 15px monospace;margin:2px 0 12px;letter-spacing:2px;}
+.gtv-calendar {width:100%;border-collapse:collapse;table-layout:fixed;font:12px monospace;}
+.gtv-calendar th {font-size:10px;color:#b9d4ba;padding:5px 0;}
+.gtv-calendar td {height:37px;border:1px solid #304834;vertical-align:top;padding:4px 1px;color:#ddd;}
+.gtv-calendar .gtv-day {background:#b6222d;color:#fff;font-weight:bold;box-shadow:inset 0 0 0 1px #ffeb74;}
+.gtv-calendar .gtv-day span {display:block;font-size:9px;color:#fff2a3;}
+.gtv-event {font:15px "Times New Roman",serif;color:#ffe9a0;margin:15px auto 5px;}
+.gtv-footnote {font:italic 12px "Times New Roman",serif;color:#aaa;}
+.last-updated {font:12px "Courier New",monospace;color:#b5b5b5;margin:22px auto 12px;padding:12px;border-top:1px dotted #4b754e;}
+/* Keep the animated featured GIF fully visible in the right sidebar */
+.right-sidebar .featured-christmas-frame {width:100%;max-width:195px;box-sizing:border-box;overflow:visible;}
+.right-sidebar .featured-christmas-frame img[src="cbean.gif"] {display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;margin:auto!important;}
+@media(min-width:651px) {.right-sidebar {overflow-y:auto!important;scrollbar-width:thin!important;}}
+@media(max-width:600px) {.bulletin-notes,.photo-grid {grid-template-columns:1fr;max-width:360px;margin-left:auto;margin-right:auto;}.home-panel {padding:15px 12px;}.photo-grid figure {max-width:360px;}.gtv-calendar td {height:34px;}}
+
+
+/* ============================================================
+   GAKHED: 1998 PERSONAL HOMEPAGE / ANALOG ARCHIVE
+   A unified look: starfield + tiny Win95 accents + real VHS.
+   ============================================================ */
+:root {--archive-green:#347c43;--archive-yellow:#f9e46b;--win-blue:#111c85;}
+.content-wrapper main {max-width:810px;margin:0 auto;text-align:center;}
+.content-wrapper header nav {line-height:2;}
+.content-wrapper header nav a {text-underline-offset:3px;}
+.content-wrapper header nav a:hover {color:#ffe65b;}
+/* Preserve the handmade welcome and the actual VHS player as the stars. */
+.christmas-pet-frame {margin-top:8px;}
+.bio-text {max-width:590px;margin:27px auto 0;line-height:1.55;}
+.followup-text {max-width:590px;margin:15px auto 20px;line-height:1.5;}
+.latest-video-section {margin:34px auto 40px!important;}
+.latest-video-section h2 {margin:0 auto 9px!important;}
+/* Small Windows 95 titlebars, not a full gray dashboard. */
+.home-double-panels {display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:start;max-width:780px;margin:22px auto 28px;}
+.home-panel.retro-window {max-width:none;margin:0;padding:0 0 16px;background:rgba(3,9,5,.88);border:2px solid #8b8b8b;box-shadow:inset 1px 1px #eee,3px 4px 0 #090909;text-align:center;min-width:0;}
+.retro-titlebar {background:linear-gradient(90deg,#07136c,#315da3);color:#fff;font:bold 12px Tahoma,Arial,sans-serif;text-align:left;padding:5px 8px;margin:2px 2px 0;letter-spacing:.1px;}
+.home-panel .retro-inner-heading {font:bold 16px 'Times New Roman',serif;color:#f8e469;text-shadow:none;margin:13px 10px 6px;}
+.home-panel .retro-inner-heading:before,.home-panel .retro-inner-heading:after {content:none;}
+.home-panel .panel-intro {font:italic 12px/1.5 'Times New Roman',serif;color:#ccc;margin:0 14px 13px;}
+/* A single paper bulletin inside a small computer window. */
+.bulletin-notes {display:block;text-align:left;margin:0 13px;padding:9px 12px;background:#eee6c8;border:1px solid #9b8d6b;color:#26221b;}
+.bulletin-note,.bulletin-note:nth-child(2),.bulletin-note:nth-child(3) {background:none!important;color:#26221b;transform:none!important;box-shadow:none!important;border:0;border-bottom:1px dotted #a69b80;padding:9px 2px;font:13px/1.4 'Times New Roman',serif;}
+.bulletin-note:last-child {border-bottom:0;}
+.bulletin-note small {font:10px 'Courier New',monospace;color:#665c4b;margin-bottom:4px;}
+.bulletin-note strong {font-size:15px;}
+.bulletin-note p {margin:4px 0 0;}
+/* Calendar: a small television listing, not a second full page. */
+.gtv-schedule .calendar-box {max-width:290px;margin:0 auto;background:#0b110c;border:1px solid #3c6a43;padding:8px;}
+.gtv-schedule .calendar-title {font-size:12px;letter-spacing:1px;margin:3px 0 8px;}
+.gtv-calendar {font-size:11px;}
+.gtv-calendar td {height:29px;padding:3px 1px;}
+.gtv-calendar th {font-size:9px;}
+.gtv-calendar .gtv-day {background:#ae1d2c!important;box-shadow:inset 0 0 0 1px #ffed8b;}
+.gtv-calendar .gtv-day span {font-size:8px;}
+.gtv-event {font-size:14px;margin:13px 12px 3px;}
+.gtv-footnote {font-size:11px;}
+/* Photos are camcorder prints rather than computer widgets inside widgets. */
+.recent-photos {max-width:780px!important;margin:0 auto 32px!important;}
+.recent-photos .photo-grid {padding:0 15px;gap:12px;}
+.recent-photos .photo-grid figure {background:#e9e5d7;border:1px solid #a8a397;padding:7px 7px 10px;box-shadow:2px 3px 0 #080808;}
+.recent-photos .photo-grid img,.recent-photos .photo-placeholder {border:1px solid #777;aspect-ratio:4/3;object-fit:cover;}
+.recent-photos .photo-placeholder {background:linear-gradient(135deg,#4b5b56,#161e1c);}
+.recent-photos .photo-placeholder span {color:#e3e9e2;}
+.recent-photos .photo-grid figcaption {color:#2b2924;text-align:left;font-size:12px;}
+.recent-photos .photo-grid figcaption b {color:#24231e;font-size:14px;}
+/* A small games / media folder area makes the decades coexist naturally. */
+.archive-folder {max-width:730px;margin:28px auto 38px;text-align:center;border-top:1px dotted #315e36;border-bottom:1px dotted #315e36;padding:16px 8px 23px;}
+.archive-folder h2 {font:bold 22px 'Times New Roman',serif;margin:0 0 5px;}
+.archive-caption {font:italic 13px 'Times New Roman',serif;color:#ccc;margin:0 0 18px;}
+.archive-icons {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:650px;margin:auto;}
+.archive-icons a {display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;text-decoration:none;font:12px Tahoma,Arial,sans-serif;padding:9px 4px;min-width:0;}
+.archive-icons a:hover,.archive-icons a:focus-visible {background:rgba(0,0,128,.5);outline:1px dotted #fff;}
+.archive-icons .folder-art {font-size:35px;line-height:1.2;filter:drop-shadow(2px 2px 0 #000);}
+.archive-icons strong {font-size:12px;font-weight:normal;text-decoration:underline;text-underline-offset:2px;}
+.archive-icons small {font-size:10px;color:#b8c9b8;}
+/* Keep the game itself as the one fully Win95-styled application. */
+#snowfall-app {margin:30px auto 24px!important;}
+.christmas-countdown {margin:24px auto 32px;}
+.last-updated {font:12px 'Courier New',monospace;color:#aaa;margin:25px auto 12px;padding:12px;border-top:1px dotted #416946;}
+/* Correct the featured GIF's sizing without cutting it off. */
+.right-sidebar .featured-christmas-frame {width:100%;max-width:195px;box-sizing:border-box;overflow:visible;}
+.right-sidebar .featured-christmas-frame img[src="cbean.gif"] {display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;margin:auto!important;}
+@media(min-width:651px) {.left-sidebar,.right-sidebar {overflow-y:auto!important;scrollbar-width:thin!important;}}
+@media(max-width:850px) {.home-double-panels {grid-template-columns:1fr;max-width:440px;}.archive-icons {grid-template-columns:repeat(2,minmax(0,1fr));}.recent-photos .photo-grid {grid-template-columns:1fr;max-width:340px;margin:auto;}}
+@media(max-width:650px) {.home-double-panels {max-width:100%;}.home-panel.retro-window {margin-left:auto!important;margin-right:auto!important;}.archive-folder {margin:24px auto;}.content-wrapper main {width:100%;}}
+
+/* ===== NOVEMBER 16 REFINEMENT: SILVER / MIDNIGHT BLUE ===== */
+:root { --sidebar-width: 230px; }
+@media(min-width:651px) {
+ .left-sidebar {border-right:1px solid #565d73!important;box-shadow:2px 0 0 #111827!important;padding:7px 8px!important;}
+ .right-sidebar {border-left:1px solid #565d73!important;box-shadow:-2px 0 0 #111827!important;padding:7px 8px!important;}
+ .left-sidebar .christmas-sidebar-bottom {width:100%!important;align-items:stretch!important;}
+ .left-sidebar .holiday-player {width:100%!important;max-width:none!important;margin:0!important;}
+}
+@media(max-width:650px) {
+ .left-sidebar {border-bottom:1px solid #565d73!important;}
+ .right-sidebar {border-top:1px solid #565d73!important;}
+ .holiday-player {width:min(100%,360px)!important;max-width:none!important;}
+}
+.christmas-pet-frame {border-color:#777d8b!important;box-shadow:0 0 0 2px #2d3340!important;}
+.christmas-pet-frame .pet-image {border-color:#343c4a!important;}
+.christmas-pet-frame::after {content:none!important;display:none!important;}
+.pet-text {margin-top:12px!important;}
+.right-sidebar .album-cover,.featured-christmas-frame {border-color:#68718a!important;}
+.home-panel.retro-window {border-color:#868b9a!important;background:rgba(8,10,20,.92)!important;}
+.calendar-box,.gtv-schedule .calendar-box {border-color:#626a81!important;background:#10121c!important;}
+.gtv-calendar td {border-color:#33394b!important;}
+.photo-grid figure {border-color:#8b8b9b!important;}
+.last-updated {border-top-color:#565d73!important;}
+.holiday-player-title {padding:8px 5px!important;}
+.holiday-player-body {padding:9px 8px 11px!important;}
+.holiday-player-cover {width:58px!important;height:58px!important;max-width:58px!important;max-height:58px!important;min-width:58px!important;min-height:58px!important;flex-basis:58px!important;}
+.holiday-player-controls {justify-content:space-between!important;gap:5px!important;margin-top:10px!important;}
+.holiday-player-controls button {flex:1!important;width:auto!important;min-width:0!important;height:32px!important;}
+.holiday-player-counter {padding-top:6px!important;}
+/* Christmas countdown as a tiny Windows 95 application */
+.christmas-countdown {box-sizing:border-box!important;max-width:445px!important;width:100%!important;margin:26px auto 32px!important;padding:3px!important;background:#c0c0c0!important;color:#111!important;border:3px solid!important;border-color:#fff #4b4b4b #4b4b4b #fff!important;box-shadow:3px 4px 0 #090909!important;font-family:Tahoma,Arial,sans-serif!important;}
+.countdown-titlebar {background:linear-gradient(90deg,#10127e,#3d69a9);color:#fff;text-align:left;font:bold 12px Tahoma,Arial,sans-serif;padding:6px 8px;}
+.countdown-menubar {white-space:pre;text-align:left;color:#333;font:11px Tahoma,Arial,sans-serif;padding:7px 8px 4px;}
+.christmas-countdown-title {color:#7d1521!important;font:bold 16px Tahoma,Arial,sans-serif!important;text-shadow:none!important;margin:9px 5px 13px!important;}
+.countdown-clock {padding:0 9px!important;gap:7px!important;}
+.countdown-unit {padding:10px 3px!important;background:#f7f5ef!important;border:2px solid!important;border-color:#777 #fff #fff #777!important;}
+.countdown-unit span {color:#a91627!important;font:bold 25px 'Courier New',monospace!important;}
+.countdown-unit small {color:#333!important;font:bold 10px Tahoma,Arial,sans-serif!important;}
+.countdown-footer {text-align:left;border:2px inset #eee;margin:12px 7px 5px;padding:5px 6px;font:10px Tahoma,Arial,sans-serif;color:#4c4c4c;}
+@media(max-width:400px) {.countdown-unit span {font-size:19px!important;}.countdown-clock {gap:4px!important;padding:0 5px!important;}}
+
+/* Back to the original GAKHED Christmas green accents */
+@media (min-width:651px) {
+ .left-sidebar {border-right:2px solid #147b28!important;box-shadow:none!important;}
+ .right-sidebar {border-left:2px solid #147b28!important;box-shadow:none!important;}
+}
+@media (max-width:650px) {
+ .left-sidebar {border-bottom:2px solid #147b28!important;}
+ .right-sidebar {border-top:2px solid #147b28!important;}
+}
+.christmas-pet-frame {border-color:#178a32!important;box-shadow:0 0 0 3px #0b501e,0 0 12px rgba(30,180,65,.3)!important;}
+.christmas-pet-frame .pet-image {border-color:#065c24!important;}
+.right-sidebar .album-cover,.featured-christmas-frame {border-color:#238e36!important;}
+.last-updated {border-top-color:#416946!important;}
+
+/* SIMPLE CHRISTMAS COUNTDOWN — RIGHT SIDEBAR */
+.right-sidebar .christmas-countdown {
+  display:block!important; width:100%!important; max-width:205px!important;
+  margin:22px auto 16px!important; padding:10px 3px!important;
+  background:transparent!important; border:0!important; box-shadow:none!important;
+  color:#fff!important; text-align:center!important; font-family:"Times New Roman",serif!important;
+}
+.right-sidebar .christmas-countdown-title {
+  margin:0 0 10px!important; color:#ff3838!important; font:bold 17px "Times New Roman",serif!important;
+  text-shadow:none!important;
+}
+.right-sidebar .countdown-clock {display:flex!important;gap:3px!important;padding:0!important;justify-content:center!important;}
+.right-sidebar .countdown-unit {flex:1 1 0!important;min-width:0!important;padding:0!important;
+  border:0!important;background:transparent!important;}
+.right-sidebar .countdown-unit span {display:block!important;font:bold 21px "Courier New",monospace!important;
+  color:#ff4444!important;letter-spacing:-1px!important;}
+.right-sidebar .countdown-unit small {display:block!important;margin-top:3px!important;
+  color:#ddd!important;font:9px Arial,sans-serif!important;}
+@media(max-width:650px){.right-sidebar .christmas-countdown{max-width:250px!important;}}
+
+/* NOVEMBER 16: sidebar links, bottom-anchored player, larger CRT */
+.sidebar-new-links {margin:9px 2px 5px;font-size:12px;line-height:1.45;font-style:normal;text-align:left;}
+.sidebar-new-links a {color:#fff7a0;text-decoration:underline;text-underline-offset:2px;}
+.sidebar-new-links a:hover {color:#fff;}
+#gtv-home {max-width:100%;}
+#gtv-home .gtv-tv {width:min(100%,680px);max-width:680px;}
+@media(min-width:651px) {
+ .left-sidebar {overflow:hidden!important;overflow-y:hidden!important;}
+ .left-sidebar .whats-new-section {flex:0 1 auto!important;overflow:hidden;}
+ .left-sidebar .christmas-sidebar-bottom {margin-top:auto!important;flex-shrink:0!important;}
+ .left-sidebar .holiday-player {margin-bottom:3px!important;}
+}
+@media(min-width:651px) and (max-height:850px) {
+ .left-sidebar .christmas-whats-new {font-size:11px!important;line-height:1.22!important;}
+ .sidebar-new-links {font-size:10px;line-height:1.25;margin-top:4px;}
+ .left-sidebar .christmas-sidebar-bottom img.christmas-tree-sidebar {max-height:45px!important;width:45px!important;margin-bottom:3px!important;}
+ .left-sidebar .holiday-player-title {padding:4px!important;}
+ .left-sidebar .holiday-player-body {padding:4px!important;}
+ .left-sidebar .holiday-player-cover {width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;max-width:42px!important;max-height:42px!important;flex-basis:42px!important;}
+ .left-sidebar .holiday-player-controls button {height:25px!important;}
+}
+@media(max-width:650px) {#gtv-home .gtv-tv {width:100%;}}
+/* Final homepage refinements */
+.christmas-title-wrap::before,.christmas-title-wrap::after,
+.christmas-heading::before,.christmas-heading::after {content:none!important;display:none!important;}
+#gtv-home .gtv-current {font-size:19px!important;margin:7px auto 20px!important;}
+.content-wrapper .sidebar-heading.christmas-heading {font-size:27px!important;}
+.links-intro {font:italic 16px/1.4 "Times New Roman",serif;color:#fff;margin:2px auto 20px;}
+.contact-section h2 {font-size:29px!important;}
+#snowfall-app .window {background:#aeb2b4;border:2px solid #666;box-shadow:2px 3px 0 #111;}
+#snowfall-app .titlebar {background:#252c36;color:#f5f5f5;}
+#snowfall-app .menubar {display:none!important;}
+#snowfall-app .status div {border:1px solid #777;}
+#snowfall-app .controls button {background:#d1d1d1;}
+
+/* SNOWFALL.EXE - MOBILE TOUCH FIXES */
+#snowfall-app .control-buttons button,
+#snowfall-app .dialog-buttons button {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  touch-action: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+#snowfall-app .dialog { max-height: 100%; overflow-y: auto; }
+#snowfall-app .dialog-buttons { flex-wrap: wrap; }
+#snowfall-app .dialog-buttons button { min-height: 36px; }
+@media (max-width: 650px) {
+  #snowfall-app { width: 100%; max-width: 100%; }
+  #snowfall-app .window { width: 100%; max-width: 100%; }
+  #snowfall-app .game-wrap {
+    aspect-ratio: auto !important;
+    height: clamp(190px, 53vw, 250px) !important;
+    min-height: 190px;
+  }
+  #snowfall-app .overlay { padding: 5px; }
+  #snowfall-app .dialog {
+    width: min(100%, 290px);
+    padding: 8px;
+    max-height: calc(100% - 4px);
+  }
+  #snowfall-app .dialog h2 { font-size: 12px; margin-bottom: 4px; }
+  #snowfall-app .dialog p { font-size: 10px; line-height: 1.3; margin: 5px 0 8px; }
+  #snowfall-app .dialog-buttons button { min-height: 38px; padding: 7px 12px; }
+  #snowfall-app .controls { flex-direction: column; align-items: stretch; }
+  #snowfall-app .control-info { text-align: center; }
+  #snowfall-app .control-buttons { width: 100%; justify-content: center; }
+  #snowfall-app .control-buttons button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 48px;
+    font-size: 12px;
+    padding: 9px 4px;
+  }
+}
+
+/* Custom GAKHED mouse cursor (desktop and mouse devices) */
+@media (pointer: fine) {
+  html, body, body * {
+    cursor: url("ccursor.png") 0 0, auto !important;
+  }
+  a, button, [role="button"], input[type="button"], input[type="submit"],
+  #snowfall-app .desktop-icon, #gtv-home .gtv-tape {
+    cursor: url("ccursor.png") 0 0, pointer !important;
+  }
+}
+
+/* Binoo's hand is drawn as an image, so even large PNGs work as a cursor. */
+@media (pointer: fine) {
+  html body .christmas-pet-frame .pet-image:hover {
+    cursor: none !important;
+  }
+}
+#binoo-petting-hand {
+  position: fixed;
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 2147483647;
+  display: none;
+  image-rendering: auto;
+}
+</style>
+</head>
+<body>
+<!-- =========================================
+     CHRISTMAS LIGHTS
+========================================= -->
+<div aria-hidden="true" id="christmas-lights"></div>
+<!-- =========================================
+     FIXED SCROLLING MESSAGE
+========================================= -->
+<div class="marquee">
+<span class="marquee-text">
+    :) &nbsp;&nbsp;&nbsp; Happy Holidays from GAKHED!
+    &nbsp;&nbsp;&nbsp; GTV Christmas Special — December 18th
+    &nbsp;&nbsp;&nbsp; :)
+  </span>
+</div>
+<!-- =========================================
+     FALLING SNOW
+========================================= -->
+<div aria-hidden="true" id="christmas-snow"><div class="christmas-flake" style="width: 2px; height: 2px; left: 20.1938%; animation-duration: 21.0675s; animation-delay: -1.69542s; opacity: 0.6;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 30.3089%; animation-duration: 21.2238s; animation-delay: -14.209s; opacity: 0.46;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 34.5981%; animation-duration: 13.8325s; animation-delay: -24.2015s; opacity: 0.64;"></div><div class="christmas-flake" style="width: 3px; height: 3px; left: 3.03083%; animation-duration: 21.6727s; animation-delay: -25.6815s; opacity: 0.66;"></div><div class="christmas-flake" style="width: 3px; height: 3px; left: 58.5213%; animation-duration: 25.2491s; animation-delay: -5.28074s; opacity: 0.59;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 12.7976%; animation-duration: 23.4465s; animation-delay: -4.90206s; opacity: 0.75;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 16.0832%; animation-duration: 16.0188s; animation-delay: -22.1708s; opacity: 0.75;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 58.2257%; animation-duration: 15.4516s; animation-delay: -18.8906s; opacity: 0.67;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 26.2331%; animation-duration: 21.8386s; animation-delay: -10.0089s; opacity: 0.74;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 16.4852%; animation-duration: 22.9881s; animation-delay: -21.7237s; opacity: 0.57;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 73.0153%; animation-duration: 19.9343s; animation-delay: -10.7733s; opacity: 0.3;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 50.8663%; animation-duration: 23.6981s; animation-delay: -10.3628s; opacity: 0.51;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 39.9081%; animation-duration: 27.9134s; animation-delay: -19.1783s; opacity: 0.45;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 59.3472%; animation-duration: 22.8422s; animation-delay: -2.64303s; opacity: 0.77;"></div><div class="christmas-flake" style="width: 3px; height: 3px; left: 64.8181%; animation-duration: 20.4556s; animation-delay: -6.96675s; opacity: 0.73;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 9.03607%; animation-duration: 16.072s; animation-delay: -16.6517s; opacity: 0.28;"></div><div class="christmas-flake" style="width: 3px; height: 3px; left: 62.0139%; animation-duration: 16.8407s; animation-delay: -25.2925s; opacity: 0.52;"></div><div class="christmas-flake" style="width: 3px; height: 3px; left: 13.3933%; animation-duration: 19.2599s; animation-delay: -10.7679s; opacity: 0.37;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 85.8267%; animation-duration: 15.7124s; animation-delay: -0.491947s; opacity: 0.79;"></div><div class="christmas-flake" style="width: 3px; height: 3px; left: 30.5739%; animation-duration: 17.9876s; animation-delay: -22.4784s; opacity: 0.72;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 61.4195%; animation-duration: 23.7203s; animation-delay: -16.8712s; opacity: 0.49;"></div><div class="christmas-flake" style="width: 3px; height: 3px; left: 81.1479%; animation-duration: 25.93s; animation-delay: -11.4346s; opacity: 0.28;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 53.549%; animation-duration: 13.6395s; animation-delay: -5.89432s; opacity: 0.54;"></div><div class="christmas-flake" style="width: 3px; height: 3px; left: 32.4815%; animation-duration: 20.3576s; animation-delay: -5.41461s; opacity: 0.49;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 91.8194%; animation-duration: 13.8274s; animation-delay: -2.51475s; opacity: 0.79;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 0.597977%; animation-duration: 14.3752s; animation-delay: -2.92356s; opacity: 0.4;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 88.292%; animation-duration: 13.512s; animation-delay: -6.29528s; opacity: 0.58;"></div><div class="christmas-flake" style="width: 3px; height: 3px; left: 48.4068%; animation-duration: 15.023s; animation-delay: -13.896s; opacity: 0.64;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 21.8139%; animation-duration: 19.6032s; animation-delay: -17.904s; opacity: 0.77;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 9.95923%; animation-duration: 18.5537s; animation-delay: -11.7085s; opacity: 0.35;"></div><div class="christmas-flake" style="width: 3px; height: 3px; left: 6.47365%; animation-duration: 14.5495s; animation-delay: -17.9993s; opacity: 0.38;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 0.919189%; animation-duration: 19.976s; animation-delay: -9.49462s; opacity: 0.46;"></div><div class="christmas-flake" style="width: 3px; height: 3px; left: 10.1051%; animation-duration: 25.2367s; animation-delay: -25.2694s; opacity: 0.29;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 84.9047%; animation-duration: 16.5079s; animation-delay: -22.7443s; opacity: 0.57;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 90.0722%; animation-duration: 13.3537s; animation-delay: -16.3558s; opacity: 0.41;"></div><div class="christmas-flake" style="width: 3px; height: 3px; left: 80.3476%; animation-duration: 17.6256s; animation-delay: -25.0029s; opacity: 0.32;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 88.5759%; animation-duration: 18.6653s; animation-delay: -7.31395s; opacity: 0.44;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 18.0255%; animation-duration: 16.2486s; animation-delay: -7.78383s; opacity: 0.66;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 98.1403%; animation-duration: 22.6639s; animation-delay: -3.95082s; opacity: 0.46;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 87.0692%; animation-duration: 15.5324s; animation-delay: -25.5156s; opacity: 0.78;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 96.4569%; animation-duration: 16.9677s; animation-delay: -14.5796s; opacity: 0.55;"></div><div class="christmas-flake" style="width: 3px; height: 3px; left: 42.2106%; animation-duration: 25.2515s; animation-delay: -4.95502s; opacity: 0.59;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 60.8465%; animation-duration: 23.7119s; animation-delay: -0.427772s; opacity: 0.27;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 11.4874%; animation-duration: 19.9093s; animation-delay: -1.51292s; opacity: 0.77;"></div><div class="christmas-flake" style="width: 3px; height: 3px; left: 15.8906%; animation-duration: 19.1798s; animation-delay: -19.2609s; opacity: 0.31;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 95.9445%; animation-duration: 27.7006s; animation-delay: -6.9412s; opacity: 0.77;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 5.52967%; animation-duration: 17.9385s; animation-delay: -27.776s; opacity: 0.27;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 12.8199%; animation-duration: 23.426s; animation-delay: -19.1745s; opacity: 0.76;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 72.6391%; animation-duration: 17.5397s; animation-delay: -7.84835s; opacity: 0.75;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 0.190386%; animation-duration: 16.0935s; animation-delay: -27.8229s; opacity: 0.25;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 41.2345%; animation-duration: 20.4853s; animation-delay: -12.1351s; opacity: 0.72;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 86.1503%; animation-duration: 18.9613s; animation-delay: -27.6919s; opacity: 0.74;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 15.6529%; animation-duration: 24.4701s; animation-delay: -24.8966s; opacity: 0.68;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 59.8929%; animation-duration: 19.9499s; animation-delay: -15.7658s; opacity: 0.46;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 24.2063%; animation-duration: 13.8995s; animation-delay: -25.8108s; opacity: 0.43;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 21.7228%; animation-duration: 22.9898s; animation-delay: -23.1603s; opacity: 0.3;"></div><div class="christmas-flake" style="width: 3px; height: 3px; left: 8.58643%; animation-duration: 21.473s; animation-delay: -20.2341s; opacity: 0.65;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 46.8523%; animation-duration: 23.8574s; animation-delay: -26.5192s; opacity: 0.61;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 46.3882%; animation-duration: 23.6778s; animation-delay: -15.9704s; opacity: 0.7;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 51.2459%; animation-duration: 16.5896s; animation-delay: -14.4369s; opacity: 0.75;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 56.9687%; animation-duration: 24.8282s; animation-delay: -8.56437s; opacity: 0.58;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 90.9644%; animation-duration: 21.6805s; animation-delay: -21.3677s; opacity: 0.71;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 67.6256%; animation-duration: 16.876s; animation-delay: -11.3992s; opacity: 0.56;"></div><div class="christmas-flake" style="width: 3px; height: 3px; left: 13.5446%; animation-duration: 14.4757s; animation-delay: -3.1164s; opacity: 0.66;"></div><div class="christmas-flake" style="width: 2px; height: 2px; left: 10.1765%; animation-duration: 20.4578s; animation-delay: -7.12962s; opacity: 0.36;"></div></div>
+<!-- =========================================
+     LEFT SIDEBAR
+========================================= -->
+<aside class="sidebar left-sidebar">
+<div class="sidebar-heading times-font">
+    Welcome to my website
+  </div>
+<img alt="Christmas cat" loading="lazy" src="./GAKHED_files/claws.gif">
+<img alt="Best viewed on desktop" loading="lazy" src="./GAKHED_files/vod.gif">
+<!-- WHAT'S NEW -->
+<div class="whats-new-section" style="
+      font-family:'Times New Roman',Times,serif;
+      font-style:italic;
+    ">
+<div class="sidebar-heading times-font">
+      What's New
+    </div>
+<div class="christmas-whats-new">
+<p>
+
+        Christmas Edition!
+      </p>
+<p>
+        Happy Holidays, everybody! I'm going to
+        start doing little seasonal updates here.
+        The GTV Christmas Special is coming
+        December 18th, and there's plenty more
+        to look forward to. Thank you all for
+        another wonderful year and for sharing
+        these little memories with me.
+        See you soon! :)
+      </p>
+      <div class="sidebar-new-links">
+        <a href="https://gakhed.com/seasongallery.html"><strong>Season Gallery</strong></a> — a growing collection of my favorite pictures through the seasons.<br>
+        <a href="https://gakhed.com/guestbook.html"><strong>Guestbook</strong></a> — say hi!<br>
+        <a href="https://gakhed.com/catari.html"><strong>Catari</strong></a> — Atari-styled games featuring familiar friends.<br>
+        <a href="https://memorymp4.neocities.org/"><strong>memory.mp4</strong></a> — archive page.
+      </div>
+</div>
+</div>
+<!-- CHRISTMAS TREE AND MUSIC PLAYER -->
+<div class="christmas-sidebar-bottom">
+<img alt="Christmas tree" class="christmas-tree-sidebar" loading="lazy" src="./GAKHED_files/ctree2.gif">
+<div aria-label="GAKHED holiday music player" class="holiday-player">
+<div class="holiday-player-title">
+        GAKHED's HOLIDAY MUSIC PLAYER
+      </div>
+<div class="holiday-player-body">
+<div class="holiday-player-info">
+<img alt="Holiday album cover" class="holiday-player-cover" id="holiday-cover" src="./GAKHED_files/gmp1.jpg">
+<div class="holiday-player-track">
+<div class="holiday-player-label">
+              NOW PLAYING:
+            </div>
+<div class="holiday-player-song" id="holiday-song">It's ok we can make new memories</div>
+<div aria-live="polite" class="holiday-player-status" id="holiday-status">Ready to play</div>
+</div>
+</div>
+<!-- PLAYER BUTTONS -->
+<div class="holiday-player-controls">
+<button aria-label="Previous song" id="holiday-prev" title="Previous song" type="button">⏮</button>
+<button aria-label="Play" id="holiday-play" title="Play" type="button">▶</button>
+<button aria-label="Pause" id="holiday-pause" title="Pause" type="button">❚❚</button>
+<button aria-label="Next song" id="holiday-next" title="Next song" type="button">⏭</button>
+</div>
+<div class="holiday-player-counter" id="holiday-counter">TRACK 1 / 5</div>
+<audio id="holiday-audio" preload="none" src="gmp1.wav"></audio>
+</div>
+</div>
+</div>
+</aside>
+<!-- =========================================
+     RIGHT SIDEBAR
+========================================= -->
+<aside class="sidebar right-sidebar">
+<div class="sidebar-heading times-font">
+    LATEST ALBUM
+  </div>
+<div class="christmas-album-decor">
+  </div>
+<img alt="Midnight in March album cover" class="album-cover large-image" loading="lazy" src="./GAKHED_files/mim.png">
+<div class="times-font italic small-text mt-5">
+    Midnight in March
+  </div>
+<div class="times-font small-text mt-2">
+    03/31/2025
+  </div>
+<div class="times-font small-text mt-10" style="text-align:left;max-width:200px;">
+<strong>Tracklist:</strong><br>
+    1. Midnight Snacks<br>
+    2. TV VOLOUME III<br>
+    3. Why are we whispering?<br>
+    4. running in the field across the road<br>
+    5. Midnight Snacks (slowed)
+  </div>
+<div class="mt-15" style="text-align:center;">
+<div class="sidebar-heading times-font">
+      FEATURED GIF
+    </div>
+<div class="featured-christmas-frame">
+<img alt="Cat Strat" class="large-image" src="./GAKHED_files/cbean.gif">
+</div>
+<p class="times-font italic mt-5" style="font-size:15px;">
+      Sleepy Christmas
+    </p>
+</div>
+<div class="christmas-countdown">
+<div class="christmas-countdown-title">Christmas Countdown</div>
+<div class="countdown-clock">
+<div class="countdown-unit">
+<span id="days">18</span>
+<small>DAYS</small>
+</div>
+<div class="countdown-unit">
+<span id="hours">13</span>
+<small>HOURS</small>
+</div>
+<div class="countdown-unit">
+<span id="minutes">19</span>
+<small>MIN</small>
+</div>
+<div class="countdown-unit">
+<span id="seconds">45</span>
+<small>SEC</small>
+</div>
+</div>
+</div></aside>
+<!-- =========================================
+     MAIN CONTENT
+========================================= -->
+<div class="content-wrapper">
+<header>
+<div class="christmas-title-wrap">
+<h1 class="site-title times-font">
+      GAKHED
+    </h1>
+</div>
+<p class="site-subtitle italic">
+    Hitting you different since 2022
+  </p>
+<nav class="times-font">
+<a href="https://gakhed.com/index.html">Home</a> |
+
+  <a href="https://gakhed.com/fam.html">Family</a> |
+
+  <a href="https://gakhed.com/gear.html">Gear</a> |
+
+  <a href="https://gakhed.com/seasongallery.html">Gallery</a> |
+
+  <a href="https://gakhed.com/catari.html">Catari</a> |
+
+  <a href="https://gakhed.com/guestbook">Guestbook</a> |
+
+  <a href="https://gakhed.com/Resource.html">Resources</a> |
+
+  <a href="https://memorymp4.neocities.org/">
+    Memory.mp4
+  </a>
+</nav>
+</header>
+<main><div class="christmas-pet-frame">
+<img alt="Binoo the pet cat" class="pet-image" loading="lazy" src="./GAKHED_files/b2.jpg">
+</div><div class="pet-text">
+    Pet Binoo
+  </div><div class="bio-text">
+
+    Hi, I'm Seb, a musician and video creator
+    from Nova Scotia, Canada. I make cat/liminal
+    space music videos using 90s camcorders.
+
+  </div><div class="followup-text">
+
+    Stick around, check out the things I've made.<br>
+    I have lots of ideas for this site. Take care :)
+
+  </div><div class="christmas-welcome"></div><section class="latest-video-section" id="gtv-home">
+<h2 class="times-font text-yellow text-shadow-black mt-50 christmas-heading">LATEST VIDEO</h2>
+<p style="margin:10px auto 5px;">
+<img alt="VHS animation" src="./GAKHED_files/vhs.gif" style="height:20px;width:auto;vertical-align:middle;">
+</p>
+<div class="gtv-tv">
+<img alt="GTV television set" class="gtv-tv-frame" src="./GAKHED_files/gtv.png">
+<div class="gtv-screen">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="./GAKHED_files/1smTnGpXnlE.html" title="GAKHED"></iframe>
+</div>
+</div>
+<img alt="Animated VCR graphic" loading="lazy" src="./GAKHED_files/vcr.gif" style="display:block;margin:8px auto 8px;width:155px;max-width:45%;height:auto;">
+<div class="gtv-current">
+It's beginning to look a lot like a memory</div>
+</section><div id="snowfall-app">
+<!-- =========================================
+     SNOWFALL.EXE DESKTOP ICON
+========================================= -->
+<button aria-label="Open snowfall.exe" class="desktop-icon" id="desktopIcon" type="button">
+<img alt="Cat riding a reindeer in the snow" src="./GAKHED_files/snowfall.png">
+</button>
+<!-- =========================================
+     WINDOWS 95 GAME WINDOW
+========================================= -->
+<div class="window" id="gameWindow">
+<div class="titlebar">
+<span id="windowTitle">
+      snowfall.exe
+    </span>
+<div class="win-buttons">
+<button id="minBtn" title="Minimize">
+        _
+      </button>
+<button id="maxBtn" title="Restore">
+        □
+      </button>
+<button id="closeBtn" title="Close">
+        ×
+      </button>
+</div>
+</div>
+
+<div class="game-wrap">
+<canvas height="183" id="game" width="640"></canvas>
+<div class="overlay" id="overlay">
+<div class="dialog">
+<h2 id="dialogTitle">
+          snowfall.exe
+        </h2>
+<p id="dialogText">
+          A cat. A reindeer. A stormy night.
+          <br><br>
+          Jump over trees.<br>
+          Duck under snowballs.
+        </p>
+<div class="dialog-buttons">
+<button id="startBtn">
+            START GAME
+          </button>
+<button class="hidden" id="cancelBtn">
+            CANCEL
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- SCORE -->
+<div class="status">
+<div id="scoreDisplay">SCORE: 00000</div>
+<div id="lifeDisplay">LIVES: 3</div>
+<div id="bestDisplay">BEST: 00000</div>
+</div>
+<!-- CONTROLS -->
+<div class="controls">
+<div class="control-info">
+      SPACE / ↑ = JUMP<br>
+      ↓ = DUCK
+    </div>
+<div class="control-buttons">
+<button id="jumpBtn">
+        JUMP
+      </button>
+<button id="duckBtn">
+        DUCK
+      </button>
+<button id="soundBtn">
+        SOUND ON
+      </button>
+</div>
+</div>
+<!-- MINIMIZED CONTENT -->
+<div class="minimized-content">
+
+    snowfall.exe is minimized.
+
+    <br><br>
+<button id="restoreBtn">
+      RESTORE GAME
+    </button>
+</div>
+</div>
+<!-- =========================================
+     SECRET EASTER EGG
+========================================= -->
+<div class="secret-screen" id="secretScreen">
+<img id="secretEndingImage" alt="Christmas ending" src="./GAKHED_files/cdeep.png">
+</div>
+</div><div class="sidebar-heading times-font christmas-heading" style="
+      margin-top:30px;
+      text-align:center;
+    ">
+    Links
+  </div><p class="links-intro">Find my music and videos anywhere!</p><div class="gif-banner">
+<a href="https://www.youtube.com/channel/UC4zBt9AGahhIRoFMxxHxaUw" rel="noopener noreferrer" target="_blank">
+<img alt="YouTube" src="./GAKHED_files/ytt.gif">
+</a>
+<a href="https://gakhed.bandcamp.com/" rel="noopener noreferrer" target="_blank">
+<img alt="Bandcamp" src="./GAKHED_files/bandc.gif">
+</a>
+<a href="https://open.spotify.com/artist/3VoTgtdGzuBVnPQh8x1J4k" rel="noopener noreferrer" target="_blank">
+<img alt="Spotify" src="./GAKHED_files/otify.gif">
+</a>
+<a href="https://www.instagram.com/gakhed1/" rel="noopener noreferrer" target="_blank">
+<img alt="Instagram" src="./GAKHED_files/instag.gif">
+</a>
+</div><div class="mail-gif">
+<img alt="Mail" src="./GAKHED_files/mail.gif">
+</div><section class="contact-section">
+<h2 class="times-font christmas-heading">
+      Contact
+    </h2>
+<p class="contact-sub">
+      Let's talk! Feedback, comments, collabs?
+    </p>
+<p>
+
+      Find me on
+
+      <a href="https://www.instagram.com/gakhed1/" rel="noopener noreferrer" target="_blank">
+        Instagram @gakhed1
+      </a>
+</p>
+</section><div class="christmas-divider">
+</div><div class="christmas-welcome">
+    Merry Christmas from GAKHED :)
+  </div><div style="
+      display:block;
+      width:100%;
+      text-align:center;
+      margin:25px auto 35px;
+      position:relative;
+      z-index:10;
+    ">
+<iframe height="70" scrolling="no" src="./GAKHED_files/visitorCounterV6.html" style="
+        display:block;
+        width:210px;
+        max-width:100%;
+        height:70px;
+        margin:0 auto;
+        border:0;
+        background:white;
+      " title="GAKHED Visitor Counter" width="210"></iframe>
+</div><footer class="last-updated">Last updated: November 28, 2026</footer></main>
+</div>
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+<script>
+
+/* =========================================
+   CHRISTMAS COUNTDOWN
+   NOVA SCOTIA TIME
+========================================= */
+
+function updateChristmasCountdown() {
+
+  const now = new Date();
+
+  const title = document.querySelector(
+    ".christmas-countdown-title"
+  );
+
+  const halifaxYear = Number(
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Halifax",
+      year: "numeric"
+    }).format(now)
+  );
+
+  // Nova Scotia is UTC-4 in December.
+
+  function christmasDate(year) {
+
+    return new Date(
+      year + "-12-25T00:00:00-04:00"
+    );
+
+  }
+
+  function christmasEndDate(year) {
+
+    return new Date(
+      year + "-12-26T00:00:00-04:00"
+    );
+
+  }
+
+  const thisChristmas =
+    christmasDate(halifaxYear);
+
+  const christmasEnd =
+    christmasEndDate(halifaxYear);
+
+  if (
+    now >= thisChristmas &&
+    now < christmasEnd
+  ) {
+
+    title.textContent =
+      "Merry Christmas!";
+
+    [
+      "days",
+      "hours",
+      "minutes",
+      "seconds"
+    ].forEach(function(id) {
+
+      document.getElementById(id).textContent =
+        "00";
+
+    });
+
+    return;
+  }
+
+  const target =
+    now < thisChristmas
+      ? thisChristmas
+      : christmasDate(halifaxYear + 1);
+
+  title.textContent =
+    "Christmas Countdown";
+
+  const difference = Math.max(
+    0,
+    target.getTime() - now.getTime()
+  );
+
+  const days = Math.floor(
+    difference / 86400000
+  );
+
+  const hours = Math.floor(
+    (difference % 86400000) / 3600000
+  );
+
+  const minutes = Math.floor(
+    (difference % 3600000) / 60000
+  );
+
+  const seconds = Math.floor(
+    (difference % 60000) / 1000
+  );
+
+  document.getElementById("days").textContent =
+    String(days).padStart(2, "0");
+
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
+
+}
+
+updateChristmasCountdown();
+
+setInterval(updateChristmasCountdown, 1000);
+
+/* =========================================
+   FALLING SNOW
+========================================= */
+
+(function () {
+
+  const snowContainer =
+    document.getElementById("christmas-snow");
+
+  if (!snowContainer) return;
+
+  if (
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+  ) {
+    return;
+  }
+
+  const isMobile = window.innerWidth < 650;
+
+  const snowCount = isMobile ? 25 : 65;
+
+  for (let i = 0; i < snowCount; i++) {
+
+    const flake = document.createElement("div");
+
+    flake.className = "christmas-flake";
+
+    const size = Math.random() < .8 ? 2 : 3;
+
+    flake.style.width = size + "px";
+    flake.style.height = size + "px";
+
+    flake.style.left =
+      (Math.random() * 100) + "%";
+
+    flake.style.animationDuration =
+      (12 + Math.random() * 16) + "s";
+
+    flake.style.animationDelay =
+      (-Math.random() * 28) + "s";
+
+    flake.style.opacity =
+      (.25 + Math.random() * .55).toFixed(2);
+
+    snowContainer.appendChild(flake);
+
+  }
+
+})();
+
+/* =========================================
+   HOLIDAY MUSIC PLAYER
+========================================= */
+
+(function () {
+
+  const tracks = [
+
+    {
+      title: "It's ok we can make new memories",
+      wav: "gmp1.wav",
+      cover: "gmp1.jpg"
+    },
+
+    {
+      title: "Christmas dream",
+      wav: "gmp2.wav",
+      cover: "gmp2.jpg"
+    },
+
+    {
+      title: "my memories may fade, but I'll never forget",
+      wav: "gmp3.wav",
+      cover: "gmp3.jpg"
+    },
+
+    {
+      title: "maybe in another life",
+      wav: "gmp4.wav",
+      cover: "gmp4.jpg"
+    },
+
+    {
+      title: "winter dream",
+      wav: "gmp5.wav",
+      cover: "gmp5.jpg"
+    }
+
+  ];
+
+  const audio =
+    document.getElementById("holiday-audio");
+
+  const cover =
+    document.getElementById("holiday-cover");
+
+  const song =
+    document.getElementById("holiday-song");
+
+  const status =
+    document.getElementById("holiday-status");
+
+  const counter =
+    document.getElementById("holiday-counter");
+
+  let index = 0;
+
+  /* LOAD SONG */
+
+  function loadTrack() {
+
+    audio.pause();
+
+    audio.src = tracks[index].wav;
+    audio.load();
+
+    cover.src = tracks[index].cover;
+
+    song.textContent =
+      tracks[index].title;
+
+    counter.textContent =
+      "TRACK " + (index + 1) +
+      " / " + tracks.length;
+
+    status.textContent = "Ready to play";
+
+  }
+
+  /* PLAY SONG */
+
+  async function playTrack() {
+
+    try {
+
+      await audio.play();
+
+      status.textContent = "Playing ♪";
+
+    } catch (error) {
+
+      status.textContent =
+        "Unable to play audio";
+
+    }
+
+  }
+
+  /* NEXT / PREVIOUS */
+
+  function moveTrack(direction) {
+
+    index =
+      (index + direction + tracks.length)
+      % tracks.length;
+
+    loadTrack();
+
+    playTrack();
+
+  }
+
+  /* BUTTONS */
+
+  document.getElementById("holiday-play")
+    .addEventListener("click", playTrack);
+
+  document.getElementById("holiday-pause")
+    .addEventListener("click", function () {
+
+      audio.pause();
+
+      status.textContent = "Paused";
+
+    });
+
+  document.getElementById("holiday-prev")
+    .addEventListener("click", function () {
+
+      moveTrack(-1);
+
+    });
+
+  document.getElementById("holiday-next")
+    .addEventListener("click", function () {
+
+      moveTrack(1);
+
+    });
+
+  /* AUTOMATIC NEXT SONG */
+
+  audio.addEventListener("ended", function () {
+
+    moveTrack(1);
+
+  });
+
+  /* AUDIO ERROR */
+
+  audio.addEventListener("error", function () {
+
+    status.textContent =
+      "Audio file not found";
+
+  });
+
+  /* COVER ERROR */
+
+  cover.addEventListener("error", function () {
+
+    cover.style.background = "#777";
+
+    cover.alt =
+      "Album artwork unavailable";
+
+  });
+
+  /* INITIALIZE */
+
+  loadTrack();
+
+})();
+
+</script>
+<script>
+(function(){
+
+"use strict";
+
+/* =========================================
+   O STORMY NIGHT '95 — GAKHED
+========================================= */
+
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+ctx.imageSmoothingEnabled = false;
+
+const W = 640;
+const H = 183;
+const GROUND = 181;
+
+const PLAYER_X = 82;
+const PLAYER_W = 85;
+const PLAYER_H = 69;
+const DUCK_H = 43;
+
+const JUMP_POWER = -11.4;
+const GRAVITY = .76;
+const APEX_GRAVITY = .45;
+
+const TREE_MIN = 48;
+const TREE_MAX = 62;
+
+const BALL_H = 34;
+const BALL_Y = GROUND - 82;
+
+/* =========================================
+   SPRITES
+========================================= */
+
+const files = {
+  run1: "cd1.png",
+  run2: "cd2.png",
+  duck1: "cdd1.png",
+  duck2: "cdd2.png",
+  jump: "cdj.png",
+  snowball: "cds.png",
+  tree: "cdt.png"
+};
+
+const sprites = {};
+
+for (const key in files) {
+  const img = new Image();
+  img.src = files[key];
+  sprites[key] = img;
+}
+
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const win = document.getElementById("gameWindow");
+const desktopIcon = document.getElementById("desktopIcon");
+const windowTitle = document.getElementById("windowTitle");
+
+const overlay = document.getElementById("overlay");
+const dialogTitle = document.getElementById("dialogTitle");
+const dialogText = document.getElementById("dialogText");
+
+const startBtn = document.getElementById("startBtn");
+const cancelBtn = document.getElementById("cancelBtn");
+
+const secretScreen = document.getElementById("secretScreen");
+
+const scoreDisplay = document.getElementById("scoreDisplay");
+const lifeDisplay = document.getElementById("lifeDisplay");
+const bestDisplay = document.getElementById("bestDisplay");
+const soundBtn = document.getElementById("soundBtn");
+
+let secretReturnTimer = null;
+
+/* =========================================
+   AUDIO
+========================================= */
+
+let audioCtx = null;
+let soundEnabled = true;
+
+function initAudio() {
+  if (!soundEnabled) return;
+
+  try {
+    if (!audioCtx) {
+      audioCtx = new (
+        window.AudioContext ||
+        window.webkitAudioContext
+      )();
+    }
+
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+  } catch(e) {}
+}
+
+function beep(
+  freq,
+  duration,
+  type = "square",
+  volume = .02,
+  slide = 0,
+  delay = 0
+) {
+  if (!audioCtx || !soundEnabled) return;
+
+  const now = audioCtx.currentTime + delay;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+
+  if (slide !== 0) {
+    osc.frequency.exponentialRampToValueAtTime(
+      Math.max(20, freq + slide),
+      now + duration
+    );
+  }
+
+  gain.gain.setValueAtTime(volume, now);
+  gain.gain.exponentialRampToValueAtTime(
+    .001,
+    now + duration
+  );
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start(now);
+  osc.stop(now + duration);
+}
+
+function stepSound() {
+  beep(110, .025, "square", .006, -30);
+}
+
+function jumpSound() {
+  beep(200, .13, "square", .025, 260);
+}
+
+function hitSound() {
+  beep(420, .4, "sawtooth", .04, -380);
+  beep(130, .35, "triangle", .025, -95, .13);
+}
+
+function milestoneSound() {
+  beep(440, .1);
+  beep(554, .1, "square", .02, 0, .12);
+  beep(659, .1, "square", .02, 0, .24);
+  beep(880, .23, "square", .03, 0, .36);
+}
+
+function minimizeSound() {
+  initAudio();
+  beep(600, .08, "square", .025, -200);
+  beep(350, .1, "square", .025, -180, .09);
+}
+
+function restoreSound() {
+  initAudio();
+  beep(300, .08, "square", .025, 150);
+  beep(500, .1, "square", .025, 200, .09);
+}
+
+function errorSound() {
+  initAudio();
+  beep(220, .12, "square", .035);
+  beep(180, .18, "square", .035, 0, .14);
+}
+
+function secretSound() {
+  initAudio();
+  beep(760, .15, "square", .04, -430);
+  beep(300, .18, "sawtooth", .035, -160, .17);
+  beep(190, .32, "triangle", .04, -130, .38);
+  beep(80, .4, "square", .018, -45, .65);
+}
+
+soundBtn.addEventListener("click", () => {
+  soundEnabled = !soundEnabled;
+
+  soundBtn.textContent = soundEnabled
+    ? "SOUND ON"
+    : "SOUND OFF";
+
+  if (soundEnabled) initAudio();
+});
+
+/* =========================================
+   GAME STATE
+========================================= */
+
+let playing = false;
+let minimized = false;
+let secretActive = false;
+let closeAttempts = 0;
+
+let score = 0;
+let lives = 3;
+let best = 0;
+
+let speed = 5.7;
+let frame = 0;
+let spawnTimer = 42;
+let nextMilestone = 500;
+let stepTimer = 0;
+
+let obstacles = [];
+let snowflakes = [];
+
+let duckHeld = false;
+let lastType = "snowball";
+
+try {
+  best = Number(
+    localStorage.getItem("stormy95_best")
+  ) || 0;
+} catch(e) {}
+
+const player = {
+  x: PLAYER_X,
+  y: GROUND - PLAYER_H,
+  width: PLAYER_W,
+  height: PLAYER_H,
+  vy: 0,
+  grounded: true,
+  ducking: false,
+  invincible: 0
+};
+
+function resetPlayer() {
+  player.y = GROUND - PLAYER_H;
+  player.height = PLAYER_H;
+  player.vy = 0;
+  player.grounded = true;
+  player.ducking = false;
+  player.invincible = 0;
+}
+
+/* =========================================
+   SNOW
+========================================= */
+
+function makeFlake(initial = false) {
+  return {
+    x: Math.random() * W,
+    y: initial ? Math.random() * GROUND : -5,
+    size: Math.random() > .75 ? 3 : 2,
+    speed: .5 + Math.random() * .7,
+    drift: .2 + Math.random() * .5
+  };
+}
+
+function initSnow() {
+  snowflakes = [];
+
+  for (let i = 0; i < 28; i++) {
+    snowflakes.push(makeFlake(true));
+  }
+}
+
+initSnow();
+
+/* =========================================
+   SCORE
+========================================= */
+
+function pad(n) {
+  return String(Math.floor(n)).padStart(5, "0");
+}
+
+function updateUI() {
+  scoreDisplay.textContent = "SCORE: " + pad(score);
+  lifeDisplay.textContent = "LIVES: " + lives;
+  bestDisplay.textContent = "BEST: " + pad(best);
+}
+
+updateUI();
+
+/* =========================================
+   START GAME
+========================================= */
+
+function startGame() {
+  initAudio();
+
+  playing = true;
+  minimized = false;
+  secretActive = false;
+
+  score = 0;
+  lives = 3;
+  speed = 5.7;
+  frame = 0;
+  spawnTimer = 42;
+  nextMilestone = 500;
+  stepTimer = 0;
+
+  obstacles = [];
+  duckHeld = false;
+  lastType = "snowball";
+
+  resetPlayer();
+  initSnow();
+  updateUI();
+
+  win.classList.remove("minimized");
+  overlay.classList.add("hidden");
+}
+
+startBtn.addEventListener("click", startGame);
+
+/* =========================================
+   OPEN / CLOSE DESKTOP PROGRAM
+========================================= */
+
+function openProgram() {
+  clearTimeout(secretReturnTimer);
+
+  closeAttempts = 0;
+  secretActive = false;
+  minimized = false;
+  playing = false;
+  duckHeld = false;
+
+  windowTitle.textContent = "snowfall.exe";
+
+  desktopIcon.classList.add("hidden");
+  secretScreen.classList.remove("active");
+
+  win.classList.remove("secret-hidden", "minimized");
+  win.classList.add("open");
+
+  dialogTitle.textContent = "snowfall.exe";
+
+  dialogText.innerHTML =
+    "A cat. A reindeer. A stormy night.<br><br>" +
+    "Jump over trees.<br>" +
+    "Duck under snowballs.";
+
+  startBtn.textContent = "START GAME";
+  cancelBtn.classList.add("hidden");
+  overlay.classList.remove("hidden");
+
+  resetPlayer();
+  obstacles = [];
+  score = 0;
+  lives = 3;
+  updateUI();
+
+  restoreSound();
+}
+
+function returnToDesktop() {
+  clearTimeout(secretReturnTimer);
+
+  playing = false;
+  minimized = false;
+  secretActive = false;
+  duckHeld = false;
+  closeAttempts = 0;
+
+  win.classList.remove(
+    "open",
+    "minimized",
+    "secret-hidden"
+  );
+
+  secretScreen.classList.remove("active");
+
+  windowTitle.textContent = "snowfall.exe";
+  desktopIcon.classList.remove("hidden");
+}
+
+desktopIcon.addEventListener("click", openProgram);
+
+/* =========================================
+   MINIMIZE / RESTORE
+========================================= */
+
+document.getElementById("minBtn").onclick = () => {
+  minimizeSound();
+  minimized = true;
+  duckHeld = false;
+  win.classList.add("minimized");
+};
+
+function restoreGame() {
+  restoreSound();
+  minimized = false;
+  win.classList.remove("minimized");
+}
+
+document.getElementById("restoreBtn").onclick =
+  restoreGame;
+
+document.getElementById("maxBtn").onclick =
+  restoreGame;
+
+/* =========================================
+   CHRISTMAS THANK YOU ENDING
+========================================= */
+function showChristmasEnding(imageFile) {
+  if (secretActive) return;
+  secretActive = true;
+  playing = false;
+  duckHeld = false;
+  minimized = false;
+  clearTimeout(secretReturnTimer);
+
+  if (score > best) {
+    best = Math.floor(score);
+    try { localStorage.setItem("stormy95_best", String(best)); } catch(e) {}
+  }
+  updateUI();
+  overlay.classList.add("hidden");
+  win.classList.add("secret-hidden");
+  document.getElementById("secretEndingImage").src = imageFile;
+  secretScreen.classList.add("active");
+  secretSound();
+  secretReturnTimer = setTimeout(returnToDesktop, 3500);
+}
+
+/* The third click on X reveals the same ending. */
+document.getElementById("closeBtn").onclick = () => {
+  if (secretActive) return;
+  closeAttempts++;
+  windowTitle.textContent = "snowfall.exe";
+  if (closeAttempts < 3) {
+    errorSound();
+    return;
+  }
+  showChristmasEnding("cdhelp.png");
+};
+
+
+
+cancelBtn.onclick = () => {
+  errorSound();
+  cancelBtn.classList.add("hidden");
+  overlay.classList.add("hidden");
+};
+
+/* =========================================
+   PLAYER INPUT
+========================================= */
+
+function jump() {
+  if (
+    !playing ||
+    minimized ||
+    secretActive
+  ) return;
+
+  if (player.grounded && !player.ducking) {
+    player.vy = JUMP_POWER;
+    player.grounded = false;
+    jumpSound();
+  }
+}
+
+document.addEventListener("keydown", e => {
+  if (
+    win.classList.contains("open") &&
+    ["Space", "ArrowUp", "ArrowDown"].includes(e.code)
+  ) {
+    e.preventDefault();
+  }
+
+  if (
+    (e.code === "Space" || e.code === "ArrowUp") &&
+    !e.repeat
+  ) {
+    jump();
+  }
+
+  if (
+    e.code === "ArrowDown" &&
+    playing &&
+    !minimized &&
+    !secretActive
+  ) {
+    duckHeld = true;
+  }
+});
+
+document.addEventListener("keyup", e => {
+  if (e.code === "ArrowDown") {
+    duckHeld = false;
+  }
+});
+
+window.addEventListener("blur", () => {
+  duckHeld = false;
+});
+
+/* MOBILE CONTROLS */
+
+document.getElementById("jumpBtn")
+  .addEventListener("pointerdown", e => {
+    e.preventDefault();
+    jump();
+  });
+
+const duckBtn = document.getElementById("duckBtn");
+
+duckBtn.addEventListener("pointerdown", e => {
+  e.preventDefault();
+
+  if (
+    playing &&
+    !minimized &&
+    !secretActive
+  ) {
+    duckHeld = true;
+  }
+});
+
+for (const eventName of [
+  "pointerup",
+  "pointercancel",
+  "lostpointercapture"
+]) {
+  duckBtn.addEventListener(eventName, () => {
+    duckHeld = false;
+  });
+}
+
+// Keep DUCK held while a finger remains on the button,
+// even if the finger drifts slightly outside it.
+duckBtn.addEventListener("pointerdown", e => {
+  try { duckBtn.setPointerCapture(e.pointerId); } catch (_) {}
+});
+
+// Suppress mobile long-press selection and context menus.
+for (const btn of document.querySelectorAll(
+  "#snowfall-app .control-buttons button, #snowfall-app .dialog-buttons button"
+)) {
+  btn.addEventListener("contextmenu", e => e.preventDefault());
+  btn.addEventListener("selectstart", e => e.preventDefault());
+}
+
+/* =========================================
+   OBSTACLES
+========================================= */
+
+function spawnObstacle() {
+  // Independent random choice: repeats of either obstacle are possible.
+  const type = Math.random() < 0.5 ? "tree" : "snowball";
+  lastType = type;
+
+  if (type === "tree") {
+    const height =
+      TREE_MIN +
+      Math.random() * (TREE_MAX - TREE_MIN);
+
+    obstacles.push({
+      type,
+      x: W + 15,
+      y: GROUND - height,
+      width: height * .75,
+      height
+    });
+  } else {
+    const img = sprites.snowball;
+    let width = BALL_H;
+
+    if (img.naturalWidth && img.naturalHeight) {
+      width =
+        BALL_H *
+        img.naturalWidth /
+        img.naturalHeight;
+    }
+
+    obstacles.push({
+      type,
+      x: W + 15,
+      y: BALL_Y,
+      width,
+      height: BALL_H
+    });
+  }
+}
+
+/* =========================================
+   COLLISION
+========================================= */
+
+function intersects(a, b) {
+  return (
+    a.x < b.x + b.width &&
+    a.x + a.width > b.x &&
+    a.y < b.y + b.height &&
+    a.y + a.height > b.y
+  );
+}
+
+function playerHitbox() {
+  // Forgiving collision zone: only the central part of the character counts.
+  if (player.ducking) {
+    return {
+      x: player.x + 19,
+      y: player.y + 22,
+      width: Math.max(5, player.width - 38),
+      height: Math.max(5, player.height - 30)
+    };
+  }
+
+  return {
+    x: player.x + 19,
+    y: player.y + 16,
+    width: Math.max(5, player.width - 38),
+    height: Math.max(5, player.height - 27)
+  };
+}
+
+function hit() {
+  if (player.invincible > 0) return;
+
+  lives--;
+  player.invincible = 65;
+  hitSound();
+
+  if (lives <= 0) {
+    endGame();
+  }
+
+  updateUI();
+}
+
+/* =========================================
+   GAME OVER
+========================================= */
+
+function endGame() {
+  playing = false;
+
+  if (score > best) {
+    best = Math.floor(score);
+
+    try {
+      localStorage.setItem(
+        "stormy95_best",
+        String(best)
+      );
+    } catch(e) {}
+  }
+
+  dialogTitle.textContent = "CHRISTMAS ERROR!";
+
+  dialogText.innerHTML =
+    "Your reindeer has crashed!<br><br>" +
+    "FINAL SCORE: " + pad(score) + "<br>" +
+    "BEST SCORE: " + pad(best) + "<br><br>" +
+    "Would you like to try again?";
+
+  startBtn.textContent = "TRY AGAIN";
+  cancelBtn.classList.add("hidden");
+  overlay.classList.remove("hidden");
+
+  updateUI();
+}
+
+/* =========================================
+   GAME UPDATE
+========================================= */
+
+function update(dt) {
+  if (
+    !playing ||
+    minimized ||
+    secretActive
+  ) return;
+
+  const step = Math.min(dt, 2);
+
+  frame += step;
+  score += .55 * step;
+
+  if (score >= 4000) {
+    score = 4000;
+    showChristmasEnding("cdeer.png");
+    return;
+  }
+
+  const difficulty = Math.min(1, score / 1200);
+
+  speed = 5.7 + difficulty * 3;
+
+  /* MILESTONES */
+
+  if (score >= nextMilestone) {
+    milestoneSound();
+    nextMilestone += 500;
+  }
+
+  /* DUCK */
+
+  player.ducking = duckHeld && player.grounded;
+  player.height = player.ducking ? DUCK_H : PLAYER_H;
+
+  if (player.grounded) {
+    player.y = GROUND - player.height;
+  }
+
+  /* JUMP */
+
+  if (!player.grounded) {
+    const gravity =
+      Math.abs(player.vy) < 2
+        ? APEX_GRAVITY
+        : GRAVITY;
+
+    player.vy += gravity * step;
+    player.y += player.vy * step;
+
+    if (player.y + player.height >= GROUND) {
+      player.y = GROUND - player.height;
+      player.vy = 0;
+      player.grounded = true;
+    }
+  }
+
+  if (player.invincible > 0) {
+    player.invincible -= step;
+  }
+
+  /* WALKING SOUND */
+
+  if (player.grounded && !player.ducking) {
+    stepTimer -= step;
+
+    if (stepTimer <= 0) {
+      stepSound();
+      stepTimer = 12;
+    }
+  } else {
+    stepTimer = 0;
+  }
+
+  /* SPAWN */
+
+  spawnTimer -= step;
+
+  if (spawnTimer <= 0) {
+    spawnObstacle();
+
+    const minGap = 76 - difficulty * 12;
+    const randomGap = 22 - difficulty * 6;
+
+    spawnTimer =
+      minGap + Math.random() * randomGap;
+  }
+
+  /* OBSTACLES */
+
+  for (let i = obstacles.length - 1; i >= 0; i--) {
+    const ob = obstacles[i];
+
+    ob.x -= speed * step;
+
+    const pb = playerHitbox();
+
+    const hb = {
+      x: ob.x + 10,
+      y: ob.y + 8,
+      width: Math.max(4, ob.width - 20),
+      height: Math.max(4, ob.height - 16)
+    };
+
+    let collision = false;
+
+    if (ob.type === "tree") {
+      collision = intersects(pb, hb);
+    } else {
+      const overlap =
+        pb.x < hb.x + hb.width &&
+        pb.x + pb.width > hb.x;
+
+      collision = overlap && !player.ducking;
+    }
+
+    if (collision) {
+      hit();
+      obstacles.splice(i, 1);
+      continue;
+    }
+
+    if (ob.x + ob.width < -20) {
+      obstacles.splice(i, 1);
+      score += 10;
+    }
+  }
+
+  /* PIXEL SNOW */
+
+  for (const s of snowflakes) {
+    s.y += s.speed * step;
+    s.x -= s.drift * step;
+
+    if (s.y + s.size >= GROUND) {
+      s.y = -4;
+      s.x = Math.random() * W;
+    }
+
+    if (s.x < -5) {
+      s.x = W + 4;
+    }
+  }
+
+  updateUI();
+}
+
+/* =========================================
+   DRAW SPRITES
+========================================= */
+
+function drawSprite(name, x, y, w, h) {
+  const img = sprites[name];
+
+  if (img.complete && img.naturalWidth > 0) {
+    ctx.drawImage(
+      img,
+      Math.round(x),
+      Math.round(y),
+      Math.round(w),
+      Math.round(h)
+    );
+  } else {
+    ctx.fillStyle = "#b65a10";
+
+    ctx.fillRect(
+      Math.round(x),
+      Math.round(y),
+      Math.round(w),
+      Math.round(h)
+    );
+  }
+}
+
+/* =========================================
+   DRAW GAME
+========================================= */
+
+function draw() {
+  ctx.imageSmoothingEnabled = false;
+
+  /* BLACK-BLUE SKY */
+
+  ctx.fillStyle = "#01020a";
+  ctx.fillRect(0, 0, W, H);
+
+  /* WHITE FLOOR */
+
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, GROUND, W, H - GROUND);
+
+  /* OBSTACLES */
+
+  for (const ob of obstacles) {
+    drawSprite(
+      ob.type === "tree" ? "tree" : "snowball",
+      ob.x,
+      ob.y,
+      ob.width,
+      ob.height
+    );
+  }
+
+  /* PLAYER */
+
+  if (
+    player.invincible <= 0 ||
+    Math.floor(frame / 5) % 2 !== 0
+  ) {
+    let sprite;
+
+    if (!player.grounded) {
+      sprite = "jump";
+    } else if (player.ducking) {
+      sprite =
+        Math.floor(frame / 4) % 2 === 0
+          ? "duck1"
+          : "duck2";
+    } else {
+      sprite =
+        Math.floor(frame / 4) % 2 === 0
+          ? "run1"
+          : "run2";
+    }
+
+    drawSprite(
+      sprite,
+      player.x,
+      player.y,
+      player.width,
+      player.height
+    );
+  }
+
+  /* 8-BIT SNOW */
+
+  ctx.fillStyle = "#e4e9f2";
+
+  for (const s of snowflakes) {
+    ctx.fillRect(
+      Math.round(s.x),
+      Math.round(s.y),
+      s.size,
+      s.size
+    );
+  }
+
+  /* HUD */
+
+  ctx.fillStyle = "#fff";
+  ctx.font = "13px Courier New";
+  ctx.textAlign = "left";
+
+  ctx.fillText(
+    "SCORE " + pad(score),
+    12,
+    20
+  );
+
+  ctx.fillText(
+    "LIVES " + lives,
+    W - 95,
+    20
+  );
+}
+
+/* =========================================
+   GAME LOOP
+========================================= */
+
+let lastTime = 0;
+
+function loop(time) {
+  if (!lastTime) {
+    lastTime = time;
+  }
+
+  const dt = Math.min(
+    (time - lastTime) / (1000 / 60),
+    2
+  );
+
+  lastTime = time;
+
+  update(dt);
+  draw();
+
+  requestAnimationFrame(loop);
+}
+
+requestAnimationFrame(loop);
+
+
+})();
+</script>
+<script>
+</script>
+<script>
+/* Original-style Pet Binoo hand cursor. Only appears while hovering on Binoo. */
+(function () {
+  const binoo = document.querySelector('.christmas-pet-frame .pet-image');
+  if (!binoo || !window.matchMedia('(pointer: fine)').matches) return;
+
+  const hand = document.createElement('img');
+  hand.id = 'binoo-petting-hand';
+  hand.src = 'hand.png';
+  hand.alt = '';
+  hand.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(hand);
+
+  function move(event) {
+    hand.style.left = (event.clientX - 52) + 'px';
+    hand.style.top = (event.clientY - 24) + 'px';
+    hand.style.display = 'block';
+  }
+  binoo.addEventListener('pointerenter', move);
+  binoo.addEventListener('pointermove', move);
+  binoo.addEventListener('pointerleave', () => { hand.style.display = 'none'; });
+  window.addEventListener('blur', () => { hand.style.display = 'none'; });
+})();
+</script><img id="binoo-petting-hand" src="./GAKHED_files/hand.png" alt="" aria-hidden="true" style="display: none; left: 490px; top: 305px;">
+
+
+</body></html>
