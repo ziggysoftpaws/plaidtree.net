@@ -3,7 +3,7 @@
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>GAKHED</title>
+<title>The PlaidTree Network</title>
 <link href="https://gakhed.com/favicon.png" rel="icon" type="image/png">
 <link as="image" href="https://gakhed.com/c12.png" rel="preload">
 <link as="image" href="https://gakhed.com/c22.png" rel="preload">
@@ -943,255 +943,6 @@ header nav a:hover {
   }
 }
 
-
-/* SNOWFALL.EXE — ISOLATED GAME STYLES */
-#snowfall-app * {
-  box-sizing: border-box;
-}
-#snowfall-app, #snowfall-app {
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  font-family: "Courier New", monospace;
-}
-#snowfall-app {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 4px;
-}
-#snowfall-app .desktop-icon {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 10px;
-  background: transparent;
-  border: 1px solid transparent;
-  color: white;
-  cursor: pointer;
-  text-shadow: 1px 1px black;
-}
-#snowfall-app .desktop-icon:hover, #snowfall-app .desktop-icon:focus-visible {
-  border: 1px dotted #aaa;
-  background: rgba(0,0,128,.25);
-}
-#snowfall-app .desktop-icon img {
-  display: block;
-  width: 150px;
-  max-width: 45vw;
-  height: auto;
-  image-rendering: pixelated;
-}
-#snowfall-app .desktop-icon span {
-  font-size: 13px;
-  background: #000080;
-  padding: 3px 6px;
-}
-#snowfall-app .hidden {
-  display: none !important;
-}
-#snowfall-app .window {
-  display: none;
-  width: 100%;
-  max-width: 650px;
-  padding: 3px;
-  background: #c0c0c0;
-  color: black;
-  border: 3px solid;
-  border-color: white #555 #555 white;
-  box-shadow: 3px 3px 0 #222;
-}
-#snowfall-app .window.open {
-  display: block;
-}
-#snowfall-app .window.secret-hidden {
-  display: none !important;
-}
-#snowfall-app .titlebar {
-  height: 25px;
-  padding: 2px 5px;
-  background: #000080;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
-  font-weight: bold;
-}
-#snowfall-app .win-buttons {
-  display: flex;
-  gap: 2px;
-}
-#snowfall-app button {
-  font-family: "Courier New", monospace;
-  font-size: 11px;
-  font-weight: bold;
-  background: #c0c0c0;
-  color: black;
-  border: 2px solid;
-  border-color: white #555 #555 white;
-  padding: 5px 10px;
-  cursor: pointer;
-}
-#snowfall-app button:active {
-  border-color: #555 white white #555;
-}
-#snowfall-app .win-buttons button {
-  width: 19px;
-  height: 18px;
-  padding: 0;
-  line-height: 12px;
-}
-#snowfall-app .menubar {
-  padding: 5px 6px;
-  font-size: 11px;
-}
-#snowfall-app .game-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 640 / 183;
-  background: #01020a;
-  overflow: hidden;
-  border: 3px solid;
-  border-color: #555 white white #555;
-}
-#snowfall-app canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-}
-#snowfall-app .overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  background: rgba(0,0,0,.82);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
-}
-#snowfall-app .dialog {
-  width: 100%;
-  max-width: 280px;
-  padding: 10px;
-  background: #c0c0c0;
-  color: black;
-  border: 3px solid;
-  border-color: white #555 #555 white;
-  text-align: center;
-}
-#snowfall-app .dialog h2 {
-  font-size: 14px;
-  margin: 0 0 8px;
-}
-#snowfall-app .dialog p {
-  font-size: 11px;
-  line-height: 1.5;
-}
-#snowfall-app .dialog-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-}
-#snowfall-app .status {
-  display: flex;
-  gap: 4px;
-  padding-top: 4px;
-}
-#snowfall-app .status div {
-  flex: 1;
-  min-width: 0;
-  padding: 4px 2px;
-  text-align: center;
-  font-size: 10px;
-  border: 2px solid;
-  border-color: #777 white white #777;
-}
-#snowfall-app .controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 7px 3px 3px;
-}
-#snowfall-app .control-info {
-  font-size: 10px;
-  line-height: 1.6;
-}
-#snowfall-app .control-buttons {
-  display: flex;
-  gap: 5px;
-  touch-action: none;
-}
-#snowfall-app .control-buttons button {
-  min-width: 55px;
-  touch-action: none;
-}
-#snowfall-app .minimized-content {
-  display: none;
-  text-align: center;
-  padding: 15px 5px;
-  font-size: 11px;
-}
-#snowfall-app .window.minimized .menubar, #snowfall-app .window.minimized .game-wrap, #snowfall-app .window.minimized .status, #snowfall-app .window.minimized .controls {
-  display: none;
-}
-#snowfall-app .window.minimized .minimized-content {
-  display: block;
-}
-#snowfall-app .secret-screen {
-  display: none;
-  width: 100%;
-  max-width: 650px;
-  text-align: center;
-}
-#snowfall-app .secret-screen.active {
-  display: block;
-}
-#snowfall-app .secret-screen img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: none;
-  image-rendering: pixelated;
-}
-#snowfall-app .secret-screen p {
-  color: white;
-  font-size: 12px;
-}
-@media  (max-width: 480px) {#snowfall-app {
-    padding: 0;
-  }
-#snowfall-app .titlebar {
-    font-size: 10px;
-  }
-#snowfall-app .controls {
-    justify-content: center;
-  }
-#snowfall-app .control-info {
-    font-size: 9px;
-  }
-#snowfall-app .status div {
-    font-size: 8px;
-  }
-#snowfall-app .control-buttons button {
-    min-width: 46px;
-    padding: 5px;
-    font-size: 9px;
-  }}
-#snowfall-app{display:flex;flex-direction:column;align-items:center;max-width:650px;margin:22px auto 32px;padding:4px;position:relative;z-index:3;font-family:"Courier New",monospace;color:#fff;background:transparent;transform:none!important;filter:none!important;}
-#snowfall-app .desktop-icon{width:auto!important;max-width:100%;height:auto!important;box-shadow:none!important;border-radius:0!important;line-height:normal!important;}
-#snowfall-app .desktop-icon img{width:150px;max-width:45vw;height:auto;}
-#snowfall-app .window{position:relative!important;top:auto!important;left:auto!important;right:auto!important;margin:0 auto!important;transform:none!important;}
-#snowfall-app .game-wrap{height:auto!important;}
-#snowfall-app .overlay.hidden{display:none!important;}
-#snowfall-app .secret-screen{margin:auto;}
-
-
 /* =========================================
    GTV HOMEPAGE VHS COLLECTION (ISOLATED)
 ========================================= */
@@ -1531,9 +1282,9 @@ header nav a:hover {
 ========================================= -->
 <div class="marquee">
 <span class="marquee-text">
-    :) &nbsp;&nbsp;&nbsp; Happy Holidays from GAKHED!
-    &nbsp;&nbsp;&nbsp; GTV Christmas Special — December 18th
-    &nbsp;&nbsp;&nbsp; :)
+    :) &nbsp;&nbsp;&nbsp; Merry Christmas from PlaidTree
+    &nbsp;&nbsp;&nbsp; Winter Workz - Last day to order on Dec. 25
+    &nbsp;&nbsp;&nbsp; something might happen on the 15th, so stay tuned for more info :)
   </span>
 </div>
 <!-- =========================================
@@ -1547,8 +1298,7 @@ header nav a:hover {
 <div class="sidebar-heading times-font">
     Welcome to my website
   </div>
-<img alt="Christmas cat" loading="lazy" src="./GAKHED_files/claws.gif">
-<img alt="Best viewed on desktop" loading="lazy" src="./GAKHED_files/vod.gif">
+<img alt="Christmas cat" loading="lazy" src=plaidtree.net/claws.gif">
 <!-- WHAT'S NEW -->
 <div class="whats-new-section" style="
       font-family:'Times New Roman',Times,serif;
@@ -1563,20 +1313,13 @@ header nav a:hover {
         Christmas Edition!
       </p>
 <p>
-        Happy Holidays, everybody! I'm going to
-        start doing little seasonal updates here.
-        The GTV Christmas Special is coming
-        December 18th, and there's plenty more
-        to look forward to. Thank you all for
-        another wonderful year and for sharing
-        these little memories with me.
-        See you soon! :)
+       happy holidays! i havent been doing much to my website,
+       but ive been getting more into coding so things will 
+       come soon. stay tuned for more!
       </p>
       <div class="sidebar-new-links">
-        <a href="https://gakhed.com/seasongallery.html"><strong>Season Gallery</strong></a> — a growing collection of my favorite pictures through the seasons.<br>
-        <a href="https://gakhed.com/guestbook.html"><strong>Guestbook</strong></a> — say hi!<br>
-        <a href="https://gakhed.com/catari.html"><strong>Catari</strong></a> — Atari-styled games featuring familiar friends.<br>
-        <a href="https://memorymp4.neocities.org/"><strong>memory.mp4</strong></a> — archive page.
+        <a href="https://plaidtree.net/music.html"><strong>Music</strong></a> — see my music.<br>
+        <a href="https://game.plaidtree.net"><strong>Games</strong></a> — just some games :)<br>
       </div>
 </div>
 </div>
@@ -1585,7 +1328,7 @@ header nav a:hover {
 <img alt="Christmas tree" class="christmas-tree-sidebar" loading="lazy" src="./GAKHED_files/ctree2.gif">
 <div aria-label="GAKHED holiday music player" class="holiday-player">
 <div class="holiday-player-title">
-        GAKHED's HOLIDAY MUSIC PLAYER
+        A music player.
       </div>
 <div class="holiday-player-body">
 <div class="holiday-player-info">
@@ -1594,7 +1337,7 @@ header nav a:hover {
 <div class="holiday-player-label">
               NOW PLAYING:
             </div>
-<div class="holiday-player-song" id="holiday-song">It's ok we can make new memories</div>
+<div class="holiday-player-song" id="holiday-song">1</div>
 <div aria-live="polite" class="holiday-player-status" id="holiday-status">Ready to play</div>
 </div>
 </div>
@@ -1622,18 +1365,23 @@ header nav a:hover {
   </div>
 <img alt="Midnight in March album cover" class="album-cover large-image" loading="lazy" src="./GAKHED_files/mim.png">
 <div class="times-font italic small-text mt-5">
-    Midnight in March
+    Winter Workz
   </div>
 <div class="times-font small-text mt-2">
-    03/31/2025
+    12/07/2026
   </div>
 <div class="times-font small-text mt-10" style="text-align:left;max-width:200px;">
 <strong>Tracklist:</strong><br>
-    1. Midnight Snacks<br>
-    2. TV VOLOUME III<br>
-    3. Why are we whispering?<br>
-    4. running in the field across the road<br>
-    5. Midnight Snacks (slowed)
+   1.<br>
+   2.<br>
+   3.<br>
+   4.<br>
+   5.<br>
+   6.<br>
+   7.<br>
+   8.<br>
+   9.<br>
+   10.
   </div>
 <div class="mt-15" style="text-align:center;">
 <div class="sidebar-heading times-font">
@@ -1643,7 +1391,7 @@ header nav a:hover {
 <img alt="Cat Strat" class="large-image" src="./GAKHED_files/cbean.gif">
 </div>
 <p class="times-font italic mt-5" style="font-size:15px;">
-      Sleepy Christmas
+      cool
     </p>
 </div>
 <div class="christmas-countdown">
@@ -1674,29 +1422,15 @@ header nav a:hover {
 <header>
 <div class="christmas-title-wrap">
 <h1 class="site-title times-font">
-      GAKHED
+      PlaidTree
     </h1>
 </div>
-<p class="site-subtitle italic">
-    Hitting you different since 2022
-  </p>
 <nav class="times-font">
-<a href="https://gakhed.com/index.html">Home</a> |
+<a href="https://plaidtree.net">Home</a> |
 
-  <a href="https://gakhed.com/fam.html">Family</a> |
+  <a href="https://plaidtree.net/gear.html">Gear</a> |
 
-  <a href="https://gakhed.com/gear.html">Gear</a> |
-
-  <a href="https://gakhed.com/seasongallery.html">Gallery</a> |
-
-  <a href="https://gakhed.com/catari.html">Catari</a> |
-
-  <a href="https://gakhed.com/guestbook">Guestbook</a> |
-
-  <a href="https://gakhed.com/Resource.html">Resources</a> |
-
-  <a href="https://memorymp4.neocities.org/">
-    Memory.mp4
+  <a href="https://game.plaidtree.net">Games</a> |
   </a>
 </nav>
 </header>
@@ -1706,14 +1440,14 @@ header nav a:hover {
     Pet Binoo
   </div><div class="bio-text">
 
-    Hi, I'm Seb, a musician and video creator
-    from Nova Scotia, Canada. I make cat/liminal
-    space music videos using 90s camcorders.
+    im plaidtree i make cool songs with old
+    tech. inspos are Aphex Twin, Boards Of 
+    Canada, Jake Chudnow, and Antares0504
 
   </div><div class="followup-text">
 
     Stick around, check out the things I've made.<br>
-    I have lots of ideas for this site. Take care :)
+    I have lots of ideas for this site :)
 
   </div><div class="christmas-welcome"></div><section class="latest-video-section" id="gtv-home">
 <h2 class="times-font text-yellow text-shadow-black mt-50 christmas-heading">LATEST VIDEO</h2>
@@ -1729,80 +1463,6 @@ header nav a:hover {
 <img alt="Animated VCR graphic" loading="lazy" src="./GAKHED_files/vcr.gif" style="display:block;margin:8px auto 8px;width:155px;max-width:45%;height:auto;">
 <div class="gtv-current">
 It's beginning to look a lot like a memory</div>
-</section><div id="snowfall-app">
-<!-- =========================================
-     SNOWFALL.EXE DESKTOP ICON
-========================================= -->
-<button aria-label="Open snowfall.exe" class="desktop-icon hidden" id="desktopIcon" type="button">
-<img alt="Cat riding a reindeer in the snow" src="./GAKHED_files/snowfall.png">
-</button>
-<!-- =========================================
-     WINDOWS 95 GAME WINDOW
-========================================= -->
-<div class="window open" id="gameWindow">
-<div class="titlebar">
-<span id="windowTitle">snowfall.exe</span>
-<div class="win-buttons">
-<button id="minBtn" title="Minimize">
-        _
-      </button>
-<button id="maxBtn" title="Restore">
-        □
-      </button>
-<button id="closeBtn" title="Close">
-        ×
-      </button>
-</div>
-</div>
-
-<div class="game-wrap">
-<canvas height="183" id="game" width="640"></canvas>
-<div class="overlay" id="overlay">
-<div class="dialog">
-<h2 id="dialogTitle">CHRISTMAS ERROR!</h2>
-<p id="dialogText">Your reindeer has crashed!<br><br>FINAL SCORE: 00702<br>BEST SCORE: 00705<br><br>Would you like to try again?</p>
-<div class="dialog-buttons">
-<button id="startBtn">TRY AGAIN</button>
-<button class="hidden" id="cancelBtn">
-            CANCEL
-          </button>
-</div>
-</div>
-</div>
-</div>
-<!-- SCORE -->
-<div class="status">
-<div id="scoreDisplay">SCORE: 00702</div>
-<div id="lifeDisplay">LIVES: 0</div>
-<div id="bestDisplay">BEST: 00705</div>
-</div>
-<!-- CONTROLS -->
-<div class="controls">
-<div class="control-info">
-      SPACE / ↑ = JUMP<br>
-      ↓ = DUCK
-    </div>
-<div class="control-buttons">
-<button id="jumpBtn">
-        JUMP
-      </button>
-<button id="duckBtn">
-        DUCK
-      </button>
-<button id="soundBtn">SOUND OFF</button>
-</div>
-</div>
-<!-- MINIMIZED CONTENT -->
-<div class="minimized-content">
-
-    snowfall.exe is minimized.
-
-    <br><br>
-<button id="restoreBtn">
-      RESTORE GAME
-    </button>
-</div>
-</div>
 <!-- =========================================
      SECRET EASTER EGG
 ========================================= -->
@@ -1840,13 +1500,11 @@ It's beginning to look a lot like a memory</div>
 
       Find me on
 
-      <a href="https://www.instagram.com/gakhed1/" rel="noopener noreferrer" target="_blank">
-        Instagram @gakhed1
       </a>
 </p>
 </section><div class="christmas-divider">
 </div><div class="christmas-welcome">
-    Merry Christmas from GAKHED :)
+    Merry Christmas from PlaidTree :)
   </div><div style="
       display:block;
       width:100%;
@@ -1864,7 +1522,7 @@ It's beginning to look a lot like a memory</div>
         border:0;
         background:white;
       " title="GAKHED Visitor Counter" width="210"></iframe>
-</div><footer class="last-updated">Last updated: November 28, 2026</footer></main>
+</div><footer class="last-updated">Last updated: Today</footer></main>
 </div>
 <!-- =========================================
      JAVASCRIPT
@@ -2222,29 +1880,4 @@ setInterval(updateChristmasCountdown, 1000);
 <script>
 </script>
 <script>
-/* Original-style Pet Binoo hand cursor. Only appears while hovering on Binoo. */
-(function () {
-  const binoo = document.querySelector('.christmas-pet-frame .pet-image');
-  if (!binoo || !window.matchMedia('(pointer: fine)').matches) return;
-
-  const hand = document.createElement('img');
-  hand.id = 'binoo-petting-hand';
-  hand.src = 'hand.png';
-  hand.alt = '';
-  hand.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(hand);
-
-  function move(event) {
-    hand.style.left = (event.clientX - 52) + 'px';
-    hand.style.top = (event.clientY - 24) + 'px';
-    hand.style.display = 'block';
-  }
-  binoo.addEventListener('pointerenter', move);
-  binoo.addEventListener('pointermove', move);
-  binoo.addEventListener('pointerleave', () => { hand.style.display = 'none'; });
-  window.addEventListener('blur', () => { hand.style.display = 'none'; });
-})();
-</script><img id="binoo-petting-hand" src="./GAKHED_files/hand.png" alt="" aria-hidden="true" style="left: 521.762px; top: 419.5px; display: none;">
-
-
 </body></html>
