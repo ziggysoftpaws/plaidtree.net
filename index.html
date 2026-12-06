@@ -7,5 +7,1184 @@
 <body>
   <p>sorry, i know you want to buy my album, but i am having technical difficulties. if you need to go to plaidtree.net hompage, go here --> plaidtree.net/index2.html</p>
   <h1>will be out soon. sorry. i promise by friday you will be able to buy it</h1>
+  /* =========================================
+   GAKHED CHRISTMAS HOMEPAGE
+========================================= */
+
+:root {
+  --christmas-red: #c51621;
+  --christmas-green: #1a9b3c;
+  --christmas-yellow: #ffff00;
+
+  --lights-height: 48px;
+  --message-height: 24px;
+  --top-height: 72px;
+
+  --sidebar-width: 215px;
+}
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+html {
+  background: #000 url("star.png") repeat !important;
+}
+
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent url("snow.png") repeat !important;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.content-wrapper,
+main,
+header {
+  background-color: transparent !important;
+}
+
+/* =========================================
+   FIXED CHRISTMAS LIGHTS
+========================================= */
+
+#christmas-lights {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+
+  width: 100% !important;
+  height: var(--lights-height) !important;
+
+  background-image: url("light.gif") !important;
+  background-repeat: repeat-x !important;
+  background-position: center top !important;
+  background-size: auto 48px !important;
+
+  z-index: 99999 !important;
+  pointer-events: none !important;
+}
+
+/* =========================================
+   FIXED SCROLLING MESSAGE BAR
+========================================= */
+
+.marquee {
+  position: fixed !important;
+
+  top: var(--lights-height) !important;
+  left: 0 !important;
+  right: 0 !important;
+
+  width: 100% !important;
+  height: var(--message-height) !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  background: #000 !important;
+  color: #ffff00 !important;
+
+  overflow: hidden !important;
+  white-space: nowrap !important;
+
+  z-index: 99998 !important;
+  pointer-events: none !important;
+
+  display: flex !important;
+  align-items: center !important;
+}
+
+.marquee-text {
+  display: inline-block;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-left: 100%;
+  font-family: "Times New Roman", serif;
+  font-size: 14px;
+  color: #ffff00;
+  animation: gakhed-marquee 24s linear infinite !important;
+}
+
+@keyframes gakhed-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* =========================================
+   DESKTOP LAYOUT
+========================================= */
+
+@media (min-width: 651px) {
+
+  .left-sidebar,
+  .right-sidebar {
+    position: fixed !important;
+
+    top: var(--top-height) !important;
+    bottom: 0 !important;
+
+    width: var(--sidebar-width) !important;
+
+    height: calc(100dvh - var(--top-height)) !important;
+
+    min-height: 0 !important;
+    max-height: none !important;
+
+    box-sizing: border-box !important;
+
+    padding: 5px !important;
+    margin: 0 !important;
+
+    background: #000 !important;
+
+    z-index: 20 !important;
+
+    overflow: hidden !important;
+    overflow-y: hidden !important;
+
+    scrollbar-width: none !important;
+  }
+
+  .left-sidebar::-webkit-scrollbar,
+  .right-sidebar::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  /* LEFT SIDEBAR */
+
+  .left-sidebar {
+    left: 0 !important;
+    right: auto !important;
+
+    border-right: 2px solid #147b28 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    gap: 0 !important;
+  }
+
+  /* RIGHT SIDEBAR */
+
+  .right-sidebar {
+    right: 0 !important;
+    left: auto !important;
+
+    border-left: 2px solid #147b28 !important;
+
+    text-align: center;
+  }
+
+  /* MAIN CONTENT */
+
+  .content-wrapper {
+    position: relative !important;
+    z-index: 2 !important;
+
+    box-sizing: border-box !important;
+
+    width: calc(100% - (var(--sidebar-width) * 2)) !important;
+    max-width: none !important;
+
+    margin: 0 var(--sidebar-width) !important;
+
+    padding: calc(var(--top-height) + 12px) 20px 40px !important;
+
+    min-height: 100vh;
+
+    text-align: center;
+  }
+
+  /* SIDEBAR HEADINGS */
+
+  .left-sidebar > .sidebar-heading,
+  .right-sidebar > .sidebar-heading {
+    margin: 3px auto 9px !important;
+    padding: 0 !important;
+
+    line-height: 1.3 !important;
+    flex-shrink: 0;
+  }
+
+  /* TOP SIDEBAR GIFS */
+
+  .left-sidebar > img:not(.christmas-tree-sidebar) {
+    display: block !important;
+
+    width: auto !important;
+    height: auto !important;
+
+    max-width: 105px !important;
+    max-height: 83px !important;
+
+    object-fit: contain !important;
+
+    flex-shrink: 0 !important;
+
+    margin: 0 auto 7px !important;
+  }
+
+  /* WHAT'S NEW */
+
+  .left-sidebar .whats-new-section {
+    width: 100%;
+    margin: 6px 0 0 !important;
+
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+
+  .left-sidebar .whats-new-section .sidebar-heading {
+    margin: 2px 0 6px !important;
+    text-align: center;
+  }
+
+  .left-sidebar .christmas-whats-new {
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    padding: 0 3px !important;
+  }
+
+  .left-sidebar .christmas-whats-new p {
+    margin: 5px 0 8px !important;
+  }
+
+  /* TREE AND PLAYER */
+
+  .left-sidebar .christmas-sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+
+    margin: 8px 0 0 !important;
+    padding: 0 !important;
+
+    flex-shrink: 0;
+  }
+
+  .left-sidebar img.christmas-tree-sidebar {
+    display: block !important;
+
+    width: 85px !important;
+    max-width: 85px !important;
+
+    height: auto !important;
+    max-height: 95px !important;
+
+    object-fit: contain !important;
+
+    margin: 0 auto 12px !important;
+
+    flex-shrink: 0 !important;
+  }
+
+  .left-sidebar .holiday-player {
+    width: calc(100% - 8px) !important;
+    max-width: 205px !important;
+
+    margin: 0 auto 5px !important;
+
+    flex-shrink: 0 !important;
+  }
+}
+
+/* =========================================
+   SHORTER DESKTOP SCREENS
+========================================= */
+
+@media (min-width: 651px) and (max-height: 850px) {
+
+  .left-sidebar > img:not(.christmas-tree-sidebar) {
+    max-height: 65px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .left-sidebar .christmas-whats-new {
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+  }
+
+  .left-sidebar img.christmas-tree-sidebar {
+    width: 65px !important;
+    max-width: 65px !important;
+    max-height: 70px !important;
+
+    margin-bottom: 7px !important;
+  }
+
+  .left-sidebar .christmas-sidebar-bottom {
+    margin-top: 4px !important;
+  }
+
+  .holiday-player-title {
+    padding: 4px !important;
+  }
+
+  .holiday-player-body {
+    padding: 4px !important;
+  }
+}
+
+/* =========================================
+   SIDEBAR TYPOGRAPHY
+========================================= */
+
+.left-sidebar .sidebar-heading,
+.right-sidebar .sidebar-heading {
+  color: #ffff00 !important;
+  font-family: "Times New Roman", serif;
+  font-weight: bold;
+}
+
+.christmas-whats-new {
+  font-family: "Times New Roman", serif;
+  font-style: italic;
+
+  text-align: left;
+  color: white;
+
+  font-size: 14px;
+  line-height: 1.5;
+
+  padding: 0 4px;
+}
+
+.christmas-whats-new .star {
+  color: #ff3535;
+}
+
+.christmas-whats-new a {
+  color: white;
+  text-decoration: none;
+}
+
+.christmas-whats-new a:hover {
+  color: yellow;
+  text-decoration: underline;
+}
+
+/* =========================================
+   MAIN TITLE
+========================================= */
+
+.site-title {
+  color: #ffff00 !important;
+
+  text-shadow:
+    3px 3px 0 #ae1010,
+    5px 5px 0 #640000;
+
+  margin-bottom: 12px;
+}
+
+.christmas-title-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.christmas-title-wrap::before,
+.christmas-title-wrap::after {
+  content: "";
+
+  position: absolute;
+  top: 10px;
+
+  color: white;
+  font-size: 25px;
+
+  text-shadow: 0 0 5px #fff;
+}
+
+.christmas-title-wrap::before {
+  left: -35px;
+}
+
+.christmas-title-wrap::after {
+  right: -35px;
+}
+
+header nav {
+  margin-top: 15px;
+  margin-bottom: 25px;
+}
+
+header nav a {
+  color: white;
+}
+
+header nav a:hover {
+  color: #ffeb00;
+}
+
+/* =========================================
+   CHRISTMAS BINOO FRAME
+========================================= */
+
+.christmas-pet-frame {
+  display: table;
+  position: relative;
+
+  margin: 0 auto;
+  padding: 7px;
+
+  border: 3px solid #178a32;
+
+  background: repeating-linear-gradient(
+    45deg,
+    #d21d26 0px,
+    #d21d26 9px,
+    #fff 9px,
+    #fff 18px
+  );
+
+  box-shadow:
+    0 0 0 3px #0b501e,
+    0 0 12px rgba(30,180,65,.3);
+}
+
+.christmas-pet-frame .pet-image {
+  display: block;
+  margin: 0;
+
+  border: 3px solid #065c24;
+
+  max-width: 100%;
+  height: auto;
+}
+
+.christmas-pet-frame::after {
+  content: "🎀";
+
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  font-size: 29px;
+  z-index: 4;
+}
+
+.pet-text {
+  margin-top: 23px;
+}
+
+.followup-text {
+  color: #fff19a;
+}
+
+/* =========================================
+   CHRISTMAS HEADINGS
+========================================= */
+
+.christmas-heading {
+  color: #ffff00;
+  text-shadow: 2px 2px 0 #790000;
+}
+
+.christmas-heading::before,
+.christmas-heading::after {
+  content: "";
+
+  color: #e42626;
+  font-size: .65em;
+  vertical-align: middle;
+}
+
+/* =========================================
+   RIGHT SIDEBAR
+========================================= */
+
+.right-sidebar .album-cover {
+  border: 2px solid #238e36;
+  padding: 3px;
+  background: #050505;
+}
+
+.right-sidebar .large-image {
+  max-width: 100%;
+  height: auto;
+}
+
+.christmas-album-decor {
+  color: white;
+  font-size: 21px;
+
+  margin: 5px auto;
+  text-align: center;
+}
+
+.featured-christmas-frame {
+  position: relative;
+
+  border: 2px solid #228a32;
+  padding: 3px;
+
+  margin: 0 auto;
+}
+
+/* =========================================
+   FALLING SNOW
+========================================= */
+
+#christmas-snow {
+  position: fixed;
+  inset: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: 500;
+}
+
+.christmas-flake {
+  position: absolute;
+  top: -10px;
+
+  width: 2px;
+  height: 2px;
+
+  background: #fff;
+  opacity: .75;
+
+  animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0,-10px,0);
+  }
+
+  to {
+    transform: translate3d(18px,105vh,0);
+  }
+}
+
+/* =========================================
+   DECORATIONS
+========================================= */
+
+.christmas-welcome {
+  color: #ffe800;
+
+  font-family: "Times New Roman", serif;
+  font-size: 14px;
+  font-style: italic;
+
+  text-align: center;
+  margin: 15px auto;
+}
+
+.christmas-divider {
+  color: #e82e2e;
+
+  text-align: center;
+  letter-spacing: 6px;
+  font-size: 14px;
+
+  margin: 28px auto 8px;
+}
+
+.latest-video-section,
+.contact-section {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================
+   CHRISTMAS COUNTDOWN
+========================================= */
+
+.christmas-countdown {
+  margin: 24px auto 10px;
+  padding: 13px;
+
+  max-width: 340px;
+
+  background: #080e08;
+  border: 1px solid #187b2e;
+
+  text-align: center;
+}
+
+.christmas-countdown-title {
+  color: #ffff00;
+
+  font-family: "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: bold;
+
+  margin-bottom: 12px;
+}
+
+.countdown-clock {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.countdown-unit {
+  flex: 1;
+  min-width: 0;
+
+  padding: 8px 3px;
+
+  background: #111;
+  border: 1px solid #356d38;
+}
+
+.countdown-unit span {
+  display: block;
+
+  color: #ff4444;
+
+  font-family: monospace;
+  font-size: 23px;
+  font-weight: bold;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-unit small {
+  display: block;
+
+  color: #ddd;
+
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+
+  margin-top: 4px;
+}
+
+/* =========================================
+   WINDOWS 95 HOLIDAY MUSIC PLAYER
+========================================= */
+
+.holiday-player {
+  width: calc(100% - 12px);
+  max-width: 205px;
+
+  font-family: Tahoma, Arial, sans-serif;
+
+  color: #111;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.holiday-player * {
+  box-sizing: border-box;
+}
+
+.holiday-player-title {
+  background: #b91622;
+  color: white;
+
+  font-size: 11px;
+  font-weight: bold;
+
+  padding: 6px 5px;
+
+  border: 2px solid;
+  border-color:
+    #ff7880 #650008 #650008 #ff7880;
+
+  text-align: center;
+  line-height: 1.35;
+}
+
+.holiday-player-body {
+  background: #c0c0c0;
+
+  padding: 6px;
+
+  border: 3px solid;
+  border-color:
+    #fff #555 #555 #fff;
+
+  box-shadow: 1px 1px 0 #000;
+}
+
+.holiday-player-info {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+  min-width: 0;
+}
+
+.holiday-player-cover {
+  display: block;
+
+  width: 50px !important;
+  height: 50px !important;
+
+  min-width: 50px !important;
+  min-height: 50px !important;
+
+  max-width: 50px !important;
+  max-height: 50px !important;
+
+  aspect-ratio: 1 / 1;
+  flex: 0 0 50px;
+
+  object-fit: cover;
+  object-position: center;
+
+  background: #777;
+
+  border: 2px inset #eee;
+  border-radius: 0;
+}
+
+.holiday-player-track {
+  min-width: 0;
+  flex: 1;
+}
+
+.holiday-player-label {
+  font-size: 10px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.holiday-player-song {
+  font-size: 11px;
+  font-weight: bold;
+
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.holiday-player-status {
+  font-size: 9px;
+  color: #444;
+
+  margin-top: 4px;
+}
+
+.holiday-player-controls {
+  display: flex;
+  justify-content: center;
+
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.holiday-player-controls button {
+  appearance: none;
+
+  background: #c0c0c0;
+  color: #000;
+
+  border: 2px solid;
+  border-color: #fff #555 #555 #fff;
+  border-radius: 0;
+
+  width: 33px;
+  height: 28px;
+
+  padding: 0;
+
+  font: bold 13px Tahoma, Arial, sans-serif;
+
+  cursor: pointer;
+}
+
+.holiday-player-controls button:active {
+  border-color: #555 #fff #fff #555;
+}
+
+.holiday-player-controls button:focus-visible {
+  outline: 2px dotted #000;
+  outline-offset: 1px;
+}
+
+.holiday-player-counter {
+  text-align: center;
+  margin-top: 4px;
+
+  font: 10px Tahoma, Arial, sans-serif;
+  color: #333;
+}
+
+/* =========================================
+   MOBILE LAYOUT
+========================================= */
+
+@media (max-width: 650px) {
+
+  :root {
+    --lights-height: 32px;
+    --message-height: 24px;
+    --top-height: 56px;
+  }
+
+  #christmas-lights {
+    height: 32px !important;
+    background-size: auto 32px !important;
+  }
+
+  .marquee {
+    top: var(--lights-height) !important;
+    height: var(--message-height) !important;
+  }
+
+  body {
+    padding-top: var(--top-height) !important;
+  }
+
+  .left-sidebar,
+  .right-sidebar {
+    position: relative !important;
+
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    overflow: visible !important;
+  }
+
+  .left-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    border-right: none;
+    border-bottom: 2px solid #147b28;
+
+    padding: 10px;
+  }
+
+  .right-sidebar {
+    border-left: none;
+    border-top: 2px solid #147b28;
+
+    padding: 10px;
+  }
+
+  .content-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    margin: 0 auto !important;
+    padding: 20px 12px !important;
+
+    box-sizing: border-box;
+  }
+
+  .christmas-sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .left-sidebar img.christmas-tree-sidebar {
+    display: block;
+
+    width: 75px !important;
+    max-width: 75px !important;
+
+    height: auto;
+
+    margin: 15px auto 10px !important;
+  }
+
+  .holiday-player {
+    margin: 0 auto 15px;
+  }
+
+  .christmas-title-wrap::before,
+  .christmas-title-wrap::after {
+    display: none;
+  }
+
+  .christmas-countdown {
+    max-width: 310px;
+    padding: 10px;
+  }
+
+  .countdown-unit span {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .christmas-flake {
+    animation: none;
+  }
+
+  .marquee-text {
+    animation: none !important;
+    padding-left: 10px;
+  }
+}
+
+
+/* SNOWFALL.EXE — ISOLATED GAME STYLES */
+#snowfall-app * {
+  box-sizing: border-box;
+}
+#snowfall-app, #snowfall-app {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-family: "Courier New", monospace;
+}
+#snowfall-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px;
+}
+#snowfall-app .desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: white;
+  cursor: pointer;
+  text-shadow: 1px 1px black;
+}
+#snowfall-app .desktop-icon:hover, #snowfall-app .desktop-icon:focus-visible {
+  border: 1px dotted #aaa;
+  background: rgba(0,0,128,.25);
+}
+#snowfall-app .desktop-icon img {
+  display: block;
+  width: 150px;
+  max-width: 45vw;
+  height: auto;
+  image-rendering: pixelated;
+}
+#snowfall-app .desktop-icon span {
+  font-size: 13px;
+  background: #000080;
+  padding: 3px 6px;
+}
+#snowfall-app .hidden {
+  display: none !important;
+}
+#snowfall-app .window {
+  display: none;
+  width: 100%;
+  max-width: 650px;
+  padding: 3px;
+  background: #c0c0c0;
+  color: black;
+  border: 3px solid;
+  border-color: white #555 #555 white;
+  box-shadow: 3px 3px 0 #222;
+}
+#snowfall-app .window.open {
+  display: block;
+}
+#snowfall-app .window.secret-hidden {
+  display: none !important;
+}
+#snowfall-app .titlebar {
+  height: 25px;
+  padding: 2px 5px;
+  background: #000080;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: bold;
+}
+#snowfall-app .win-buttons {
+  display: flex;
+  gap: 2px;
+}
+#snowfall-app button {
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  font-weight: bold;
+  background: #c0c0c0;
+  color: black;
+  border: 2px solid;
+  border-color: white #555 #555 white;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+#snowfall-app button:active {
+  border-color: #555 white white #555;
+}
+#snowfall-app .win-buttons button {
+  width: 19px;
+  height: 18px;
+  padding: 0;
+  line-height: 12px;
+}
+#snowfall-app .menubar {
+  padding: 5px 6px;
+  font-size: 11px;
+}
+#snowfall-app .game-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 183;
+  background: #01020a;
+  overflow: hidden;
+  border: 3px solid;
+  border-color: #555 white white #555;
+}
+#snowfall-app canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+#snowfall-app .overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: rgba(0,0,0,.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+#snowfall-app .dialog {
+  width: 100%;
+  max-width: 280px;
+  padding: 10px;
+  background: #c0c0c0;
+  color: black;
+  border: 3px solid;
+  border-color: white #555 #555 white;
+  text-align: center;
+}
+#snowfall-app .dialog h2 {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+#snowfall-app .dialog p {
+  font-size: 11px;
+  line-height: 1.5;
+}
+#snowfall-app .dialog-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+#snowfall-app .status {
+  display: flex;
+  gap: 4px;
+  padding-top: 4px;
+}
+#snowfall-app .status div {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 2px;
+  text-align: center;
+  font-size: 10px;
+  border: 2px solid;
+  border-color: #777 white white #777;
+}
+#snowfall-app .controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 3px 3px;
+}
+#snowfall-app .control-info {
+  font-size: 10px;
+  line-height: 1.6;
+}
+#snowfall-app .control-buttons {
+  display: flex;
+  gap: 5px;
+  touch-action: none;
+}
+#snowfall-app .control-buttons button {
+  min-width: 55px;
+  touch-action: none;
+}
+#snowfall-app .minimized-content {
+  display: none;
+  text-align: center;
+  padding: 15px 5px;
+  font-size: 11px;
+}
+#snowfall-app .window.minimized .menubar, #snowfall-app .window.minimized .game-wrap, #snowfall-app .window.minimized .status, #snowfall-app .window.minimized .controls {
+  display: none;
+}
+#snowfall-app .window.minimized .minimized-content {
+  display: block;
+}
+#snowfall-app .secret-screen {
+  display: none;
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+}
+#snowfall-app .secret-screen.active {
+  display: block;
+}
+#snowfall-app .secret-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: none;
+  image-rendering: pixelated;
+}
+#snowfall-app .secret-screen p {
+  color: white;
+  font-size: 12px;
+}
+@media  (max-width: 480px) {#snowfall-app {
+    padding: 0;
+  }
+#snowfall-app .titlebar {
+    font-size: 10px;
+  }
+#snowfall-app .controls {
+    justify-content: center;
+  }
+#snowfall-app .control-info {
+    font-size: 9px;
+  }
+#snowfall-app .status div {
+    font-size: 8px;
+  }
+#snowfall-app .control-buttons button {
+    min-width: 46px;
+    padding: 5px;
+    font-size: 9px;
+  }}
+#snowfall-app{display:flex;flex-direction:column;align-items:center;max-width:650px;margin:22px auto 32px;padding:4px;position:relative;z-index:3;font-family:"Courier New",monospace;color:#fff;background:transparent;transform:none!important;filter:none!important;}
+#snowfall-app .desktop-icon{width:auto!important;max-width:100%;height:auto!important;box-shadow:none!important;border-radius:0!important;line-height:normal!important;}
+#snowfall-app .desktop-icon img{width:150px;max-width:45vw;height:auto;}
+#snowfall-app .window{position:relative!important;top:auto!important;left:auto!important;right:auto!important;margin:0 auto!important;transform:none!important;}
+#snowfall-app .game-wrap{height:auto!important;}
+#snowfall-app .overlay.hidden{display:none!important;}
+#snowfall-app .secret-screen{margin:auto;}
 </body>
 </html>
